@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Search, Sparkles, Table2, Users } from 'lucide-react';
 import { CHAMPION_PROMOTION_TABLE, CHAMPIONS, type EnergyType, type TierRank } from '../data/guideData';
+import { TabBar } from './TabBar';
 
 const TIERS: Array<'All' | TierRank> = ['All', 'SSS', 'S', 'A', 'B'];
 const ENERGIES: Array<'All' | EnergyType> = ['All', 'Beam', 'Kinetic', 'Ion'];
@@ -126,57 +127,41 @@ export function ChampionsDatabase() {
           </div>
         </div>
 
-        <div className="glass-panel mb-8 flex flex-col gap-4 rounded-2xl p-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+        <div className="mb-8 flex flex-col gap-3">
+          <div className="relative">
+            <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-zinc-400" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search champion, role, or synergy..."
-              className="w-full rounded-xl border border-zinc-700 bg-zinc-900/90 py-2.5 pr-4 pl-10 text-sm text-white placeholder:text-zinc-500 focus:border-emerald-500/60 focus:outline-none"
+              className="w-full rounded-2xl border border-zinc-800 bg-zinc-900/90 py-3 pr-4 pl-11 text-sm text-white placeholder:text-zinc-500 focus:border-emerald-500/60 focus:outline-none"
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-1 text-xs font-semibold text-white">Tier:</span>
-            {TIERS.map((tier) => (
-              <button
-                key={tier}
-                type="button"
-                onClick={() => setTierFilter(tier)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-                  tierFilter === tier
-                    ? 'bg-emerald-500 text-zinc-950'
-                    : 'border border-zinc-700 bg-zinc-900 text-white hover:border-zinc-500'
-                }`}
-              >
-                {tier}
-              </button>
-            ))}
-
-            <span className="mr-1 ml-2 text-xs font-semibold text-white">Energy:</span>
-            {ENERGIES.map((energy) => (
-              <button
-                key={energy}
-                type="button"
-                onClick={() => setEnergyFilter(energy)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-                  energyFilter === energy
-                    ? energy === 'Beam'
-                      ? 'bg-cyan-400 text-zinc-950'
-                      : energy === 'Kinetic'
-                        ? 'bg-amber-400 text-zinc-950'
-                        : energy === 'Ion'
-                          ? 'bg-purple-500 text-white'
-                          : 'bg-white text-zinc-950'
-                    : 'border border-zinc-700 bg-zinc-900 text-white hover:border-zinc-500'
-                }`}
-              >
-                {energy}
-              </button>
-            ))}
-          </div>
+          <TabBar<'All' | TierRank>
+            label="Tier"
+            value={tierFilter}
+            onChange={setTierFilter}
+            tabs={TIERS.map((t) => ({ id: t, label: t }))}
+          />
+          <TabBar<'All' | EnergyType>
+            label="Energy"
+            value={energyFilter}
+            onChange={setEnergyFilter}
+            tabs={ENERGIES.map((e) => ({
+              id: e,
+              label: e,
+              activeClass:
+                e === 'Beam'
+                  ? 'bg-cyan-400 text-zinc-950 shadow-md shadow-cyan-400/20'
+                  : e === 'Kinetic'
+                    ? 'bg-amber-400 text-zinc-950 shadow-md shadow-amber-400/20'
+                    : e === 'Ion'
+                      ? 'bg-purple-500 text-white shadow-md shadow-purple-500/20'
+                      : undefined,
+            }))}
+          />
         </div>
 
         {filtered.length === 0 ? (
@@ -188,7 +173,7 @@ export function ChampionsDatabase() {
             {filtered.map((champ) => (
               <article key={champ.id} className="glass-panel flex flex-col justify-between overflow-hidden rounded-2xl">
                 <div>
-                  <div className="relative aspect-square w-full overflow-hidden border-b border-zinc-800 bg-zinc-950/90">
+                  <div className="relative aspect-[434/576] w-full overflow-hidden border-b border-zinc-800 bg-zinc-950/90">
                     <img
                       src={champ.image}
                       alt={champ.name}

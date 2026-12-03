@@ -22,6 +22,7 @@ import {
   SHOP_GUIDE,
   type EnergyType,
 } from '../data/guideData';
+import { TabBar } from './TabBar';
 
 type EncTab = 'shop' | 'core-research' | 'ships-factions' | 'resources-gacha' | 'galaxy-enemies';
 
@@ -49,28 +50,17 @@ export function EncyclopediaSection() {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2 rounded-2xl border border-zinc-800 bg-zinc-900/90 p-1.5">
-            {[
+          <TabBar<EncTab>
+            value={tab}
+            onChange={setTab}
+            tabs={[
               { id: 'shop', label: 'F2P / P2W Shop' },
               { id: 'core-research', label: 'Core Lv 1–35 & Research' },
               { id: 'ships-factions', label: 'Ship Tiers & 3 Factions' },
               { id: 'resources-gacha', label: 'Resources, Trade & Gacha' },
               { id: 'galaxy-enemies', label: 'Galaxy, Ports & Enemies' },
-            ].map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setTab(item.id as EncTab)}
-                className={`rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
-                  tab === item.id
-                    ? 'bg-emerald-500 text-zinc-950 shadow-md shadow-emerald-500/20'
-                    : 'text-white hover:bg-zinc-800'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
+            ]}
+          />
         </div>
 
         {tab === 'shop' && (
@@ -156,7 +146,7 @@ export function EncyclopediaSection() {
                 <img
                   src="/images/official/fleet-jump-gate.png"
                   alt="Research Lab & Fleet Tech"
-                  className="aspect-video w-full rounded-xl object-cover"
+                  className="aspect-[2/1] w-full rounded-xl object-cover"
                 />
               </div>
               <div className="mb-2 flex items-center gap-2 text-emerald-400">

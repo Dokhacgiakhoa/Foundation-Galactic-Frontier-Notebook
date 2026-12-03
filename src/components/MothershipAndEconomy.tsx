@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Building2, Coins, Crosshair, Flame, Shield, Table2 } from 'lucide-react';
 import { ENERGY_CORE_LEVELS, MOTHERSHIP_CABINS } from '../data/guideData';
+import { TabBar } from './TabBar';
 
 type GuideTab = 'mothership' | 'landing' | 'trade-guilds';
 
@@ -10,7 +11,7 @@ export function MothershipAndEconomy() {
   return (
     <section id="mothership" className="py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+        <div className="mb-8 flex flex-col gap-6">
           <div>
             <div className="mb-2 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-emerald-400">
               <Building2 className="h-4 w-4" />
@@ -19,41 +20,21 @@ export function MothershipAndEconomy() {
             <h1 className="font-display text-3xl font-bold text-white sm:text-4xl">
               Mothership, Landing Combat &amp; Guild Wars
             </h1>
-            <p className="mt-2 max-w-2xl text-sm text-white/90 sm:text-base">
+            <p className="mt-2 max-w-3xl text-sm text-white/90 sm:text-base">
               Visual cabin build order for your mobile flagship, <strong className="text-emerald-400">3-hero</strong>{' '}
               ground skirmishes, trade convoys, and Commerce Guild port occupations.
             </p>
           </div>
 
-          <div className="inline-flex rounded-xl border border-zinc-800 bg-zinc-900/90 p-1">
-            <button
-              type="button"
-              onClick={() => setTab('mothership')}
-              className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
-                tab === 'mothership' ? 'bg-amber-500 text-zinc-950' : 'text-white hover:bg-zinc-800'
-              }`}
-            >
-              Mothership &amp; Buildings
-            </button>
-            <button
-              type="button"
-              onClick={() => setTab('landing')}
-              className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
-                tab === 'landing' ? 'bg-amber-500 text-zinc-950' : 'text-white hover:bg-zinc-800'
-              }`}
-            >
-              Landing Combat
-            </button>
-            <button
-              type="button"
-              onClick={() => setTab('trade-guilds')}
-              className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
-                tab === 'trade-guilds' ? 'bg-amber-500 text-zinc-950' : 'text-white hover:bg-zinc-800'
-              }`}
-            >
-              Trade &amp; Guilds
-            </button>
-          </div>
+          <TabBar<GuideTab>
+            value={tab}
+            onChange={setTab}
+            tabs={[
+              { id: 'mothership', label: 'Mothership & Buildings' },
+              { id: 'landing', label: 'Landing Combat' },
+              { id: 'trade-guilds', label: 'Trade & Guilds' },
+            ]}
+          />
         </div>
 
         <div className="mb-8 grid gap-6 md:grid-cols-3">

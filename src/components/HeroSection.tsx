@@ -56,11 +56,11 @@ export function HeroSection() {
 
           <div className="lg:col-span-5">
             <div className="glass-panel overflow-hidden rounded-2xl p-6 shadow-2xl">
-              <div className="mb-4 overflow-hidden rounded-xl border border-slate-800">
+              <div className="mb-4 overflow-hidden rounded-xl border border-zinc-800">
                 <img
                   src="/images/official/og-preview.png"
                   alt="Foundation: Galactic Frontier Key Art"
-                  className="h-40 w-full object-cover"
+                  className="aspect-[1200/630] w-full object-cover"
                 />
               </div>
               <div className="mb-4 flex items-center justify-between border-b border-slate-800 pb-3">

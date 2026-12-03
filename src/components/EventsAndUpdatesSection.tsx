@@ -12,6 +12,7 @@ import {
   User,
 } from 'lucide-react';
 import { DAY_BY_DAY_EVENTS, GAME_EVENTS, LATEST_UPDATES, type GameEventGuide } from '../data/guideData';
+import { TabBar } from './TabBar';
 
 const SCOPES: Array<'All' | 'Guild' | 'Solo'> = ['All', 'Guild', 'Solo'];
 const CATEGORIES: Array<'All' | GameEventGuide['category']> = [
@@ -54,36 +55,25 @@ export function EventsAndUpdatesSection() {
 
         {/* Detailed Day 1–7 Playbook */}
         <div className="glass-panel mb-12 rounded-2xl border border-amber-500/30 p-6 sm:p-8">
-          <div className="flex flex-col justify-between gap-4 border-b border-slate-800 pb-5 lg:flex-row lg:items-center">
+          <div className="flex flex-col gap-4 border-b border-zinc-800 pb-5">
             <div>
-              <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-amber-400">
+              <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-emerald-400">
                 <Clock className="h-3.5 w-3.5" />
                 Project Daybreak · Top 100 Galactic Traders · 8-Day Login
               </div>
               <h2 className="mt-1 font-display text-2xl font-bold text-white">
                 Step-by-Step Daily Playbook (Day 1 → Day 7+)
               </h2>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-white/90">
                 Static reference guide: click the day matching your server age to view your complete daily plan.
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-2">
-              {DAY_BY_DAY_EVENTS.map((d) => (
-                <button
-                  key={d.day}
-                  type="button"
-                  onClick={() => setActiveDay(d.day)}
-                  className={`rounded-xl px-3.5 py-2 font-mono text-xs font-bold transition ${
-                    activeDay === d.day
-                      ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20'
-                      : 'border border-slate-700 bg-slate-900/70 text-slate-300 hover:border-amber-500/50'
-                  }`}
-                >
-                  {d.day}
-                </button>
-              ))}
-            </div>
+            <TabBar<string>
+              value={activeDay}
+              onChange={setActiveDay}
+              tabs={DAY_BY_DAY_EVENTS.map((d) => ({ id: d.day, label: d.day }))}
+            />
           </div>
 
           <div className="mt-6">
@@ -178,44 +168,28 @@ export function EventsAndUpdatesSection() {
         </div>
 
         {/* Solo vs Guild Events Filter Bar */}
-        <div className="glass-panel mb-8 flex flex-col gap-4 rounded-2xl p-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-slate-400">Scope:</span>
-            {SCOPES.map((s) => (
-              <button
-                key={s}
-                type="button"
-                onClick={() => setScope(s)}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                  scope === s
-                    ? 'bg-sky-500 text-slate-950'
-                    : 'border border-slate-700/80 bg-slate-900/60 text-slate-300 hover:border-slate-500'
-                }`}
-              >
-                {s === 'Guild' && <Shield className="h-3.5 w-3.5" />}
-                {s === 'Solo' && <User className="h-3.5 w-3.5" />}
-                {s === 'All' ? 'All Events' : `${s} Events`}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-slate-400">Type:</span>
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setCategory(cat)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                  category === cat
-                    ? 'bg-amber-500 text-slate-950'
-                    : 'border border-slate-700/80 bg-slate-900/60 text-slate-300 hover:border-slate-500'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+        <div className="mb-8 flex flex-col gap-3">
+          <TabBar<'All' | 'Guild' | 'Solo'>
+            label="Scope"
+            value={scope}
+            onChange={setScope}
+            tabs={SCOPES.map((s) => ({
+              id: s,
+              label: (
+                <>
+                  {s === 'Guild' && <Shield className="h-4 w-4" />}
+                  {s === 'Solo' && <User className="h-4 w-4" />}
+                  {s === 'All' ? 'All Events' : `${s} Events`}
+                </>
+              ),
+            }))}
+          />
+          <TabBar<'All' | GameEventGuide['category']>
+            label="Type"
+            value={category}
+            onChange={setCategory}
+            tabs={CATEGORIES.map((c) => ({ id: c, label: c }))}
+          />
         </div>
 
         <div className="grid gap-8 lg:grid-cols-12">
@@ -263,7 +237,7 @@ export function EventsAndUpdatesSection() {
               <img
                 src="/images/official/banner-reunite.webp"
                 alt="Reunion Among the Stars Official Event Banner"
-                className="w-full rounded-xl object-cover"
+                className="aspect-square w-full rounded-xl object-cover"
                 loading="lazy"
               />
             </div>

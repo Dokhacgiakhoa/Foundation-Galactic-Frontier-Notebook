@@ -9,6 +9,8 @@ import {
   type EnergyType,
 } from '../data/guideData';
 
+import { TabBar } from './TabBar';
+
 const ENERGY_LIST: EnergyType[] = ['Beam', 'Kinetic', 'Ion'];
 
 export function CombatSimulator() {
@@ -39,41 +41,52 @@ export function CombatSimulator() {
           </p>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-12">
-          <div className="flex flex-col gap-3 lg:col-span-5">
-            {ENERGY_LIST.map((type) => {
-              const item = ENERGY_SYSTEMS[type];
-              const isSelected = selected === type;
-              return (
-                <button
-                  key={type}
-                  type="button"
-                  onClick={() => setSelected(type)}
-                  className={`glass-panel flex items-center justify-between rounded-2xl p-4 text-left transition ${
-                    isSelected ? `${item.borderClass} bg-zinc-900 shadow-lg ${item.glowClass}` : 'hover:border-zinc-600'
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className={`font-display text-lg font-bold ${item.colorClass}`}>{item.type} Fleet</span>
-                      <span className={`rounded-md border px-2 py-0.5 text-xs font-semibold ${item.badgeClass}`}>
-                        Beats {item.beats}
-                      </span>
+        <div className="grid items-stretch gap-8 lg:grid-cols-12">
+          <div className="flex flex-col justify-between gap-4 lg:col-span-5">
+            <div className="flex flex-col gap-3">
+              {ENERGY_LIST.map((type) => {
+                const item = ENERGY_SYSTEMS[type];
+                const isSelected = selected === type;
+                return (
+                  <button
+                    key={type}
+                    type="button"
+                    onClick={() => setSelected(type)}
+                    className={`glass-panel flex items-center justify-between rounded-2xl p-4 text-left transition ${
+                      isSelected ? `${item.borderClass} bg-zinc-900 shadow-lg ${item.glowClass}` : 'hover:border-zinc-600'
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className={`font-display text-lg font-bold ${item.colorClass}`}>{item.type} Fleet</span>
+                        <span className={`rounded-md border px-2 py-0.5 text-xs font-semibold ${item.badgeClass}`}>
+                          Beats {item.beats}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs text-white/90">{item.tagline}</p>
                     </div>
-                    <p className="mt-1 text-xs text-white/90">{item.tagline}</p>
-                  </div>
-                  <Zap className={`h-5 w-5 ${isSelected ? item.colorClass : 'text-zinc-600'}`} />
-                </button>
-              );
-            })}
+                    <Zap className={`h-5 w-5 ${isSelected ? item.colorClass : 'text-zinc-600'}`} />
+                  </button>
+                );
+              })}
 
-            <div className="glass-panel mt-2 rounded-2xl p-4 text-xs leading-relaxed text-white">
-              <strong className="text-emerald-400">Cycle Summary:</strong>{' '}
-              <strong className="text-cyan-400">Beam</strong> &gt;{' '}
-              <strong className="text-amber-400">Kinetic</strong> &gt;{' '}
-              <strong className="text-purple-400">Ion</strong> &gt;{' '}
-              <strong className="text-cyan-400">Beam</strong>. Pick <strong>one</strong> flagship style and match all
-              3 Champions &amp; Combat Craft to it.
+              <div className="glass-panel rounded-2xl p-4 text-xs leading-relaxed text-white">
+                <strong className="text-emerald-400">Cycle Summary:</strong>{' '}
+                <strong className="text-cyan-400">Beam</strong> &gt;{' '}
+                <strong className="text-amber-400">Kinetic</strong> &gt;{' '}
+                <strong className="text-purple-400">Ion</strong> &gt;{' '}
+                <strong className="text-cyan-400">Beam</strong>. Pick <strong>one</strong> flagship style and match all
+                3 Champions &amp; Combat Craft to it.
+              </div>
+            </div>
+
+            <div className="glass-panel overflow-hidden rounded-2xl p-3">
+              <img
+                src="/images/official/style-synergy-infographic.png"
+                alt="Official Synergy Between Styles Infographic"
+                className="mx-auto aspect-square w-full max-w-xs rounded-xl object-cover"
+                loading="lazy"
+              />
             </div>
           </div>
 
@@ -128,7 +141,7 @@ export function CombatSimulator() {
                 <img
                   src="/images/combat-fleet.jpg"
                   alt="Beam, Kinetic, and Ion space fleet combat"
-                  className="h-44 w-full object-cover sm:h-52"
+                  className="aspect-video w-full object-cover"
                 />
               </div>
             </div>
@@ -158,7 +171,7 @@ export function CombatSimulator() {
                   <img
                     src={ship.image}
                     alt={`${ship.name} ${ship.energyType} Flagship`}
-                    className="aspect-[3/2] w-full object-cover"
+                    className="aspect-[434/576] w-full object-cover"
                     loading="lazy"
                   />
                   <div className="p-5">
@@ -232,7 +245,7 @@ export function CombatSimulator() {
 
         {/* Combat Craft Tier Table (T1 to T6) & Visual Roster */}
         <div className="glass-panel mt-14 overflow-hidden rounded-2xl p-6">
-          <div className="mb-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div className="mb-4 flex flex-col gap-4">
             <div className="flex items-center gap-2 text-emerald-400">
               <Table2 className="h-5 w-5" />
               <h2 className="font-display text-2xl font-bold text-white">
@@ -240,28 +253,22 @@ export function CombatSimulator() {
               </h2>
             </div>
 
-            <div className="flex flex-wrap gap-1.5">
-              {(['All', 'Beam', 'Kinetic', 'Ion'] as const).map((f) => (
-                <button
-                  key={f}
-                  type="button"
-                  onClick={() => setCraftFilter(f)}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-                    craftFilter === f
-                      ? f === 'Beam'
-                        ? 'bg-cyan-400 text-zinc-950'
-                        : f === 'Kinetic'
-                          ? 'bg-amber-400 text-zinc-950'
-                          : f === 'Ion'
-                            ? 'bg-purple-500 text-white'
-                            : 'bg-emerald-500 text-zinc-950'
-                      : 'border border-zinc-700 bg-zinc-900 text-white hover:border-zinc-500'
-                  }`}
-                >
-                  {f}
-                </button>
-              ))}
-            </div>
+            <TabBar<'All' | EnergyType>
+              value={craftFilter}
+              onChange={setCraftFilter}
+              tabs={(['All', 'Beam', 'Kinetic', 'Ion'] as const).map((f) => ({
+                id: f,
+                label: f,
+                activeClass:
+                  f === 'Beam'
+                    ? 'bg-cyan-400 text-zinc-950 shadow-md shadow-cyan-400/20'
+                    : f === 'Kinetic'
+                      ? 'bg-amber-400 text-zinc-950 shadow-md shadow-amber-400/20'
+                      : f === 'Ion'
+                        ? 'bg-purple-500 text-white shadow-md shadow-purple-500/20'
+                        : undefined,
+              }))}
+            />
           </div>
 
           <p className="mb-5 text-xs text-white sm:text-sm">
@@ -283,7 +290,7 @@ export function CombatSimulator() {
                   <img
                     src={craft.image}
                     alt={`${craft.name} (${craft.faction} ${craft.tier})`}
-                    className="aspect-[18/11] w-full object-cover"
+                    className="aspect-[434/576] w-full object-cover"
                     loading="lazy"
                   />
                   <div className="p-3">
