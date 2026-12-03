@@ -97,8 +97,48 @@ export const GOTG_GUILD = {
   region: 'Border Region I',
   language: 'All Languages',
   leader: 'IceFiend',
+  officers: ['Vulxry (Executive Manager / R4)'],
+  r4Recruitment: 'Recruiting very active R4 Officers to help run the clan — send a DM to [Chairman] IceFiend.',
   activeEvent: 'PORT RAID',
   features: ['Technology', 'Port', 'Rally', 'Gift', 'Help', 'Shop'],
+  ranks: [
+    { rank: 'R1', requirement: 'Under 750K Power', note: 'Push fast if under 500K Power!' },
+    { rank: 'R2', requirement: '750K – 1.5M Power', note: 'Core active members' },
+    { rank: 'R3', requirement: '1.5M+ Power', note: 'Senior frontline traders' },
+    { rank: 'R4 / R5', requirement: 'Officers & Chairman', note: 'IceFiend (R5), Vulxry (R4)' },
+  ],
+  rules: [
+    {
+      title: 'PvP Policy (Planets Lvl 1–3 Protected)',
+      badge: 'Mandatory',
+      description:
+        'PvP is ONLY allowed in Planets Level 4+. Planets Level 1–3 are strictly No-PvP zones. Follow this rule carefully to prevent diplomatic headaches.',
+    },
+    {
+      title: 'Alliance Technology (Green Thumb Only)',
+      badge: 'Mandatory',
+      description:
+        'Only donate to Alliance Technologies marked with a Green Thumb (recommended by R4s/R5s). Do not scatter donations elsewhere.',
+    },
+    {
+      title: 'Port Raid Target: Port Commander',
+      badge: 'Combat Order',
+      description:
+        'Use ALL attacks on the Port Commander during Port Raids (per Executive Manager Vulxry) and sync fleet arrivals with leadership.',
+    },
+    {
+      title: 'Minimum Power & Activity Standard',
+      badge: 'Progression',
+      description:
+        'Rank thresholds scale as the guild grows. Anyone currently under 500K Power should push fast. Tap Guild Help daily and notify R4/R5 before extended absences.',
+    },
+    {
+      title: 'Event Discipline & Diplomacy',
+      badge: 'Recommended',
+      description:
+        'Coordinate Trade Route Defense, Guild Mobilization, and Shadowfront markers in Guild Chat. Escalate any border or NAP disputes directly to IceFiend or Vulxry.',
+    },
+  ],
 };
 
 export const GAME_OVERVIEW = {
@@ -618,36 +658,44 @@ export const MOTHERSHIP_CABINS: CabinModule[] = [
 ];
 
 export const GIFT_CODES: GiftCode[] = [
-  {
-    code: 'FOUNDATION',
-    rewards: '30m Universal Speedups ×3, 10,000 Water ×3, 10,000 Metal ×3',
-    status: 'Active',
-  },
-  {
-    code: 'FURTHERFUTURE',
-    rewards: '30m Universal Speedups ×3, 10,000 Water ×3, 10,000 Metal ×3',
-    status: 'Active',
-  },
-  {
-    code: 'PLAYONPC2026',
-    rewards: 'PC / Steam Launch Celebration Pack & Resources',
-    status: 'Event / Limited',
-  },
-  {
-    code: 'FGFAnnivCheers',
-    rewards: 'Anniversary Celebration Pack & Resources',
-    status: 'Event / Limited',
-  },
-  {
-    code: 'FNDBOO26',
-    rewards: 'Seasonal Event Pack & Resources',
-    status: 'Event / Limited',
-  },
-  {
-    code: 'CHAMPIONSPIRIT',
-    rewards: 'Champion Progression Pack & Resources',
-    status: 'Event / Limited',
-  },
+  { code: 'FOUNDATION', rewards: '30m Universal Speedups ×3, 10,000 Water ×3, 10,000 Metal ×3', status: 'Active' },
+  { code: 'FURTHERFUTURE', rewards: '30m Universal Speedups ×3, 10,000 Water ×3, 10,000 Metal ×3', status: 'Active' },
+  { code: 'CHAMPIONSPIRIT', rewards: 'Champion Progression Pack & Resources', status: 'Active' },
+  { code: 'PLAYONPC2026', rewards: 'PC / Steam Launch Celebration Pack & Resources', status: 'Active' },
+  { code: 'FLEET777', rewards: 'Fleet Resource & Speedup Pack', status: 'Active' },
+  { code: 'HERO777', rewards: 'Hero Recruitment & Resource Pack', status: 'Active' },
+  { code: 'AKTUBE0327', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'Bdwayne', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'FantasyLibrary', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'fujinattugift', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'GAMEMA27', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'ggya0327', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'hawkeyegamegift', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'TONBOKIRI', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'ugeple007', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'yamamidoriirogift', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'YUNSEO0327', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'yuyu', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'yuyu3155', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'YObonus', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'vinegar2026', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'sixwong', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'pudding1223', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'mizuyuno', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'Misoshirudayo', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'niu0716', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'HIT114', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'HMT888', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'JiForceV', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'KOOGNUJ0', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'LEVELMAP0327', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'NARI0327', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'NATV0327', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'nemaru', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'ranchannelgift', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'SSAMDOL0327', rewards: 'Creator Promo Pack & Resources', status: 'Active' },
+  { code: 'FGFAnnivCheers', rewards: 'Anniversary Celebration Pack & Resources', status: 'Event / Limited' },
+  { code: 'FNDBOO26', rewards: 'Seasonal Event Pack & Resources', status: 'Event / Limited' },
 ];
 
 export const REDEMPTION_STEPS = [
