@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Crosshair, ShieldAlert, Swords, Zap } from 'lucide-react';
-import { ENERGY_SYSTEMS, FLAGSHIPS, type EnergyType } from '../data/guideData';
+import { ENERGY_SYSTEMS, FLAGSHIPS, SHIP_COMPONENTS, type EnergyType } from '../data/guideData';
 
 const ENERGY_LIST: EnergyType[] = ['Beam', 'Kinetic', 'Ion'];
 
@@ -9,20 +9,23 @@ export function CombatSimulator() {
   const active = ENERGY_SYSTEMS[selected];
 
   return (
-    <section id="combat" className="border-y border-slate-800/70 bg-slate-950/40 py-16 sm:py-20">
+    <section id="combat" className="py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10">
-          <div className="mb-2 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-sky-400">
+          <div className="mb-2 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-cyan-400">
             <Swords className="h-4 w-4" />
             Space Fleet Synergy
           </div>
-          <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
-            Combat Triangle &amp; Fleet Simulator
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm text-slate-400 sm:text-base">
-            Combat in Foundation: Galactic Frontier revolves around a Rock–Paper–Scissors energy triangle. Countering
-            your opponent&apos;s flagship type grants a crucial <strong className="text-amber-300">+5% damage bonus</strong>{' '}
-            while matching Champions to your flagship unlocks massive ATK, DEF, and INT multipliers.
+          <h1 className="font-display text-3xl font-bold text-white sm:text-4xl">
+            Combat Triangle, Flagships &amp; Ship Components
+          </h1>
+          <p className="mt-2 max-w-3xl text-sm text-white sm:text-base">
+            Combat revolves around 3 energy factions:{' '}
+            <strong className="text-purple-400">Beam (Purple)</strong> &gt;{' '}
+            <strong className="text-amber-400">Kinetic (Yellow)</strong> &gt;{' '}
+            <strong className="text-cyan-400">Ion (Cyan)</strong>. Countering your opponent grants a flat{' '}
+            <strong className="text-emerald-400">+5% damage bonus</strong>, while matching 3 Champions unlocks{' '}
+            <strong className="text-emerald-400">+20% ATK, DEF &amp; INT</strong>.
           </p>
         </div>
 
@@ -37,81 +40,81 @@ export function CombatSimulator() {
                   type="button"
                   onClick={() => setSelected(type)}
                   className={`glass-panel flex items-center justify-between rounded-2xl p-4 text-left transition ${
-                    isSelected
-                      ? `${item.borderClass} bg-slate-900/90 shadow-lg ${item.glowClass}`
-                      : 'hover:border-slate-700'
+                    isSelected ? `${item.borderClass} bg-zinc-900 shadow-lg ${item.glowClass}` : 'hover:border-zinc-600'
                   }`}
                 >
                   <div>
                     <div className="flex items-center gap-2">
                       <span className={`font-display text-lg font-bold ${item.colorClass}`}>{item.type} Fleet</span>
-                      <span className={`rounded-md border px-2 py-0.5 text-[11px] font-medium ${item.badgeClass}`}>
+                      <span className={`rounded-md border px-2 py-0.5 text-xs font-semibold ${item.badgeClass}`}>
                         Beats {item.beats}
                       </span>
                     </div>
-                    <p className="mt-1 text-xs text-slate-400">{item.tagline}</p>
+                    <p className="mt-1 text-xs text-white/90">{item.tagline}</p>
                   </div>
-                  <Zap className={`h-5 w-5 ${isSelected ? item.colorClass : 'text-slate-600'}`} />
+                  <Zap className={`h-5 w-5 ${isSelected ? item.colorClass : 'text-zinc-600'}`} />
                 </button>
               );
             })}
 
-            <div className="glass-panel mt-2 rounded-2xl p-4 text-xs leading-relaxed text-slate-300">
-              <span className="font-semibold text-amber-300">Cycle Summary:</span>{' '}
-              <span className="text-purple-300">Beam</span> &gt; <span className="text-rose-300">Kinetic</span> &gt;{' '}
-              <span className="text-sky-300">Ion</span> &gt; <span className="text-purple-300">Beam</span>. Avoid mixing
-              random Champions—pick one flagship style and build your core squad around it.
+            <div className="glass-panel mt-2 rounded-2xl p-4 text-xs leading-relaxed text-white">
+              <strong className="text-emerald-400">Cycle Summary:</strong>{' '}
+              <strong className="text-purple-400">Beam</strong> &gt;{' '}
+              <strong className="text-amber-400">Kinetic</strong> &gt;{' '}
+              <strong className="text-cyan-400">Ion</strong> &gt;{' '}
+              <strong className="text-purple-400">Beam</strong>. Pick <strong>one</strong> flagship style and match all
+              3 Champions &amp; Combat Craft to it.
             </div>
           </div>
 
           <div className="lg:col-span-7">
             <div className={`glass-panel h-full rounded-2xl border p-6 sm:p-8 ${active.borderClass}`}>
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4">
                 <div>
-                  <span className="font-mono text-xs uppercase tracking-widest text-slate-400">
+                  <span className="font-mono text-xs uppercase tracking-widest text-zinc-300">
                     Selected Tactical Profile
                   </span>
-                  <h3 className={`font-display text-2xl font-bold ${active.colorClass}`}>{active.type} Flagship</h3>
+                  <h2 className={`font-display text-2xl font-bold ${active.colorClass}`}>{active.type} Flagship</h2>
                 </div>
-                <span className={`rounded-lg border px-3 py-1 text-xs font-semibold ${active.badgeClass}`}>
+                <span className="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 font-mono text-xs font-bold text-emerald-400">
                   +5% DMG vs {active.beats}
                 </span>
               </div>
 
-              <p className="mt-4 text-sm leading-relaxed text-slate-300">{active.mechanics}</p>
+              <p className="mt-4 text-sm leading-relaxed text-white">{active.mechanics}</p>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4">
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-300">
+                <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4">
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400">
                     <Crosshair className="h-4 w-4" />
                     Strong Against
                   </div>
                   <p className="mt-1.5 font-display text-lg font-bold text-white">{active.beats} Fleets</p>
-                  <p className="mt-1 text-xs text-slate-400">
-                    Gains +5% tactical damage advantage in both PvE nodes and PvP sector skirmishes.
+                  <p className="mt-1 text-xs text-white/90">
+                    Gains <strong className="text-emerald-400">+5%</strong> tactical damage advantage in PvE &amp; PvP.
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-rose-500/25 bg-rose-500/5 p-4">
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-rose-300">
-                    <ShieldAlert className="h-4 w-4" />
+                <div className="rounded-xl border border-zinc-700 bg-zinc-900/80 p-4">
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-200">
+                    <ShieldAlert className="h-4 w-4 text-amber-400" />
                     Weak Against
                   </div>
                   <p className="mt-1.5 font-display text-lg font-bold text-white">{active.weakTo} Fleets</p>
-                  <p className="mt-1 text-xs text-slate-400">
-                    Avoid engaging equal-power {active.weakTo} enemies without overwhelming stat superiority.
+                  <p className="mt-1 text-xs text-white/90">
+                    Avoid engaging equal-power <strong>{active.weakTo}</strong> enemies without stat superiority.
                   </p>
                 </div>
               </div>
 
-              <div className="mt-6 rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-                <span className="font-mono text-xs uppercase tracking-wider text-amber-400">
+              <div className="mt-6 rounded-xl border border-zinc-800 bg-zinc-900/80 p-4">
+                <span className="font-mono text-xs uppercase tracking-wider text-emerald-400">
                   Recommended Endgame Core
                 </span>
-                <p className="mt-1.5 text-sm font-medium text-slate-100">{active.recommendedCore}</p>
+                <p className="mt-1.5 text-sm font-semibold text-white">{active.recommendedCore}</p>
               </div>
 
-              <div className="mt-6 overflow-hidden rounded-xl border border-slate-800/90">
+              <div className="mt-6 overflow-hidden rounded-xl border border-zinc-800">
                 <img
                   src="/images/combat-fleet.jpg"
                   alt="Beam, Kinetic, and Ion space fleet combat"
@@ -122,17 +125,18 @@ export function CombatSimulator() {
           </div>
         </div>
 
+        {/* Flagships Showcase */}
         <div className="mt-14">
           <div className="mb-6">
-            <span className="font-mono text-xs uppercase tracking-widest text-amber-400">
+            <span className="font-mono text-xs uppercase tracking-widest text-emerald-400">
               Flagship Directory // Gungnir · Gram · Demerzel
             </span>
-            <h3 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
+            <h2 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
               Flagships &amp; Fleet Synergy Profiles
-            </h3>
-            <p className="mt-1.5 max-w-2xl text-sm text-slate-400">
-              Match your Flagship&apos;s Energy Core, T4/T5 Combat Craft, and assigned Champions to unlock up to{' '}
-              <strong className="text-amber-300">+20% ATK / DEF / INT</strong> synergy bonuses.
+            </h2>
+            <p className="mt-1.5 max-w-2xl text-sm text-white">
+              Match your Flagship&apos;s Energy Core, <strong>T4/T5 Combat Craft</strong>, and assigned Champions to
+              unlock up to <strong className="text-emerald-400">+20% ATK / DEF / INT</strong> synergy bonuses.
             </p>
           </div>
 
@@ -149,28 +153,28 @@ export function CombatSimulator() {
                   />
                   <div className="p-5">
                     <div className="flex items-center justify-between gap-2">
-                      <h4 className="font-display text-xl font-bold text-white">{ship.name}</h4>
-                      <span className={`rounded-md border px-2.5 py-0.5 text-xs font-semibold ${style.badgeClass}`}>
+                      <h3 className="font-display text-xl font-bold text-white">{ship.name}</h3>
+                      <span className={`rounded-md border px-2.5 py-0.5 text-xs font-bold ${style.badgeClass}`}>
                         {ship.energyType} Flagship
                       </span>
                     </div>
-                    <p className="mt-0.5 text-xs font-medium text-amber-300/90">{ship.classTitle}</p>
-                    <p className="mt-3 text-xs leading-relaxed text-slate-300">{ship.strengths}</p>
-                    <div className="mt-3 rounded-xl border border-slate-800 bg-slate-900/70 p-3 text-xs text-slate-300">
-                      <strong className="block text-amber-300">Synergy Bonus:</strong>
+                    <p className="mt-0.5 text-xs font-semibold text-zinc-200">{ship.classTitle}</p>
+                    <p className="mt-3 text-xs leading-relaxed text-white">{ship.strengths}</p>
+                    <div className="mt-3 rounded-xl border border-zinc-800 bg-zinc-900/80 p-3 text-xs text-white">
+                      <strong className="block text-emerald-400">Synergy Bonus (+20%):</strong>
                       {ship.synergyBonus}
                     </div>
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {ship.recommendedCrew.map((crew) => (
                         <span
                           key={crew}
-                          className="rounded-md border border-slate-700 bg-slate-800/70 px-2 py-0.5 text-[11px] text-slate-200"
+                          className="rounded-md border border-zinc-700 bg-zinc-800/80 px-2 py-0.5 text-[11px] font-medium text-white"
                         >
                           {crew}
                         </span>
                       ))}
                     </div>
-                    <p className="mt-3 text-xs leading-relaxed text-slate-400">{ship.tactics}</p>
+                    <p className="mt-3 text-xs leading-relaxed text-zinc-200">{ship.tactics}</p>
                   </div>
                 </article>
               );
@@ -178,62 +182,95 @@ export function CombatSimulator() {
           </div>
         </div>
 
+        {/* Ship Components Visual Guide */}
+        <div className="mt-14">
+          <div className="mb-6">
+            <span className="font-mono text-xs uppercase tracking-widest text-emerald-400">
+              Hardware &amp; Modules // Component Priority
+            </span>
+            <h2 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
+              Ship Components Visual Guide
+            </h2>
+            <p className="mt-1.5 max-w-2xl text-sm text-white">
+              Focus blueprints and <strong>Prismatic Cores</strong> on your 1 primary Flagship. Push components evenly
+              toward <strong className="text-emerald-400">Tier 7+</strong> and prepare{' '}
+              <strong className="text-emerald-400">~6,000 Magnetic Resistance</strong> for Season 2.
+            </p>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {SHIP_COMPONENTS.map((comp) => (
+              <div key={comp.slot} className="glass-panel overflow-hidden rounded-2xl">
+                <img src={comp.image} alt={comp.slot} className="h-32 w-full object-cover" loading="lazy" />
+                <div className="p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-display text-base font-bold text-white">{comp.slot}</h3>
+                    <span className="rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-400">
+                      {comp.targetThreshold}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs font-semibold text-zinc-200">{comp.priority}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-white">{comp.energyMatch}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-zinc-200">{comp.notes}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* Fleet Building & Component Selection Guidelines */}
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
           <div className="glass-panel rounded-2xl p-6">
-            <span className="font-mono text-xs uppercase tracking-widest text-amber-400">
+            <span className="font-mono text-xs uppercase tracking-widest text-emerald-400">
               Guideline // Fleet Building &amp; Placement
             </span>
             <h3 className="mt-1 font-display text-2xl font-bold text-white">How to Build a Winning Fleet</h3>
-            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-300">
+            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-white">
               <li>
-                <strong className="text-white">1. One Primary Fleet First:</strong> Never split rare resources across
-                multiple side fleets early. Pour upgrades into <strong>1 primary Flagship</strong> and 1 main combat
-                march.
+                <strong>1. One Primary Fleet First:</strong> Never split rare resources across multiple side fleets
+                early. Pour upgrades into <strong className="text-emerald-400">1</strong> primary Flagship.
               </li>
               <li>
-                <strong className="text-white">2. 3-Hero Matching Bonus:</strong> Assigning <strong>3 Champions</strong>{' '}
-                of the same Energy Type as your Flagship grants{' '}
-                <strong className="text-emerald-300">+20% ATK, DEF, and INT</strong> (2 matching = +10%).
+                <strong>2. 3-Hero Matching Bonus:</strong> Assigning <strong className="text-emerald-400">3</strong>{' '}
+                Champions of the same Energy Type grants{' '}
+                <strong className="text-emerald-400">+20% ATK, DEF, and INT</strong> (2 matching ={' '}
+                <strong className="text-emerald-400">+10%</strong>).
               </li>
               <li>
-                <strong className="text-white">3. Frontline vs. Rearline Placement:</strong> Put high-DEF/tank
-                champions in the front slots to absorb hits, and protect squishy Beam dealers or Ionic disruptors in the
-                rear slots.
+                <strong>3. Frontline vs. Rearline Placement:</strong> Put high-DEF/tank champions in the{' '}
+                <strong>front slots</strong> to absorb hits; protect <strong className="text-purple-400">Beam</strong>{' '}
+                dealers or <strong className="text-cyan-400">Ion</strong> disruptors in the <strong>rear slots</strong>.
               </li>
               <li>
-                <strong className="text-white">4. Keep Hangars Leveled:</strong> Always upgrade your Combat Craft
-                Hangars (T4/T5 ships) alongside your Flagship—empty or under-leveled hangars bottleneck your total Fleet
-                Power.
+                <strong>4. Keep Hangars Leveled:</strong> Always upgrade Combat Craft Hangars (
+                <strong className="text-emerald-400">T4/T5</strong>) alongside your Flagship.
               </li>
             </ul>
           </div>
 
           <div className="glass-panel rounded-2xl p-6">
-            <span className="font-mono text-xs uppercase tracking-widest text-sky-400">
+            <span className="font-mono text-xs uppercase tracking-widest text-emerald-400">
               Guideline // Ship Components &amp; Blueprints
             </span>
             <h3 className="mt-1 font-display text-2xl font-bold text-white">How to Choose &amp; Upgrade Components</h3>
-            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-300">
+            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-white">
               <li>
-                <strong className="text-white">1. Core Component Sets Your Identity:</strong> Your Flagship&apos;s Core
-                Component locks in your damage style (<strong>Beam, Kinetic, or Ion</strong>). Match all weapon/shield
-                components to that same style.
+                <strong>1. Core Component Sets Your Identity:</strong> Locks your damage style (
+                <strong className="text-purple-400">Beam</strong>,{' '}
+                <strong className="text-amber-400">Kinetic</strong>, or{' '}
+                <strong className="text-cyan-400">Ion</strong>). Match all weapon/shield components to that style.
               </li>
               <li>
-                <strong className="text-white">2. Push Evenly to Tier Thresholds:</strong> Upgrade your primary
-                Flagship&apos;s components evenly toward major tier milestones (e.g., <strong>Tier 7</strong>) rather
-                than maxing one slot and leaving others at Tier 1.
+                <strong>2. Push Evenly to Tier Thresholds:</strong> Upgrade primary Flagship components evenly toward{' '}
+                <strong className="text-emerald-400">Tier 7</strong> rather than maxing one slot alone.
               </li>
               <li>
-                <strong className="text-white">3. Hoard Prismatic Cores &amp; Blueprints:</strong> Save rare
-                Prismatic Cores and Component Blueprints for Flagship / Arms Race milestone days instead of spending
-                them randomly.
+                <strong>3. Hoard Prismatic Cores &amp; Blueprints:</strong> Save rare Prismatic Cores and Blueprints for{' '}
+                <strong>Day 4 / Arms Race</strong> milestone days.
               </li>
               <li>
-                <strong className="text-white">4. Season 2 Magnetic Resistance:</strong> As your server enters Season
-                2, prioritize components and tech that build toward <strong>~6,000 Magnetic Resistance</strong> for
-                endgame system vessels.
+                <strong>4. Season 2 Magnetic Resistance:</strong> Build toward{' '}
+                <strong className="text-emerald-400">~6,000</strong> Magnetic Resistance for endgame system vessels.
               </li>
             </ul>
           </div>

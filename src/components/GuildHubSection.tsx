@@ -3,7 +3,7 @@ import { GOTG_GUILD } from '../data/guideData';
 
 export function GuildHubSection() {
   return (
-    <section id="guild" className="border-b border-slate-800/70 bg-slate-950/50 py-16 sm:py-20">
+    <section id="guild" className="border-b border-zinc-800 bg-zinc-950/60 py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -33,35 +33,35 @@ export function GuildHubSection() {
 
             <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="glass-panel rounded-xl p-3.5">
-                <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-slate-400">
-                  <Zap className="h-3.5 w-3.5 text-amber-400" />
+                <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-zinc-300">
+                  <Zap className="h-3.5 w-3.5 text-emerald-400" />
                   Guild Power
                 </div>
-                <div className="mt-1 font-display text-lg font-bold text-amber-300">{GOTG_GUILD.power}</div>
+                <div className="mt-1 font-display text-lg font-bold text-emerald-400">{GOTG_GUILD.power}</div>
               </div>
 
               <div className="glass-panel rounded-xl p-3.5">
-                <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-slate-400">
-                  <Users className="h-3.5 w-3.5 text-sky-400" />
+                <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-zinc-300">
+                  <Users className="h-3.5 w-3.5 text-emerald-400" />
                   Members
                 </div>
-                <div className="mt-1 font-display text-lg font-bold text-white">{GOTG_GUILD.members}</div>
+                <div className="mt-1 font-display text-lg font-bold text-emerald-400">{GOTG_GUILD.members}</div>
               </div>
 
               <div className="glass-panel rounded-xl p-3.5">
-                <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-slate-400">
-                  <Crown className="h-3.5 w-3.5 text-purple-400" />
+                <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-zinc-300">
+                  <Crown className="h-3.5 w-3.5 text-amber-400" />
                   Chairman
                 </div>
                 <div className="mt-1 font-display text-lg font-bold text-white">{GOTG_GUILD.leader}</div>
               </div>
 
               <div className="glass-panel rounded-xl p-3.5">
-                <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-slate-400">
+                <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-zinc-300">
                   <Globe className="h-3.5 w-3.5 text-emerald-400" />
                   Guild XP
                 </div>
-                <div className="mt-1 font-mono text-sm font-bold text-emerald-300">{GOTG_GUILD.xpProgress}</div>
+                <div className="mt-1 font-mono text-sm font-bold text-emerald-400">{GOTG_GUILD.xpProgress}</div>
               </div>
             </div>
 

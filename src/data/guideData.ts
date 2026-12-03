@@ -62,10 +62,20 @@ export interface DayEventGuide {
 export interface CabinModule {
   order: number;
   name: string;
+  image: string;
   category: 'Core' | 'Survival' | 'Utility' | 'Recruitment';
   priority: 'Priority #1' | 'Essential' | 'Mid-Game';
   description: string;
   tip: string;
+}
+
+export interface ShipComponentGuide {
+  slot: string;
+  image: string;
+  energyMatch: string;
+  priority: string;
+  targetThreshold: string;
+  notes: string;
 }
 
 export interface GiftCode {
@@ -493,10 +503,10 @@ export const ENERGY_SYSTEMS: Record<EnergyType, EnergySystem> = {
     type: 'Kinetic',
     beats: 'Ion',
     weakTo: 'Beam',
-    colorClass: 'text-rose-400',
-    badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
-    borderClass: 'border-rose-500/40',
-    glowClass: 'shadow-rose-500/10',
+    colorClass: 'text-amber-400',
+    badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/40',
+    borderClass: 'border-amber-500/40',
+    glowClass: 'shadow-amber-500/10',
     tagline: 'Heavy Projectile & Missile AoE Burst',
     mechanics:
       'Fires solid projectiles and thermal swarmers for devastating burst and wide-area AoE damage. Deals +5% bonus damage against Ion fleets.',
@@ -506,10 +516,10 @@ export const ENERGY_SYSTEMS: Record<EnergyType, EnergySystem> = {
     type: 'Ion',
     beats: 'Beam',
     weakTo: 'Kinetic',
-    colorClass: 'text-sky-400',
-    badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
-    borderClass: 'border-sky-500/40',
-    glowClass: 'shadow-sky-500/10',
+    colorClass: 'text-cyan-400',
+    badgeClass: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40',
+    borderClass: 'border-cyan-500/40',
+    glowClass: 'shadow-cyan-500/10',
     tagline: 'Charged Particle Disruption & Control',
     mechanics:
       'Uses charged particles to disrupt enemy flagship systems and reduce their combat potential. Deals +5% bonus damage against Beam fleets.',
@@ -988,6 +998,7 @@ export const MOTHERSHIP_CABINS: CabinModule[] = [
   {
     order: 1,
     name: 'Energy Core',
+    image: '/images/buildings/energy-core.jpg',
     category: 'Core',
     priority: 'Priority #1',
     description:
@@ -997,6 +1008,7 @@ export const MOTHERSHIP_CABINS: CabinModule[] = [
   {
     order: 2,
     name: 'Oxygen Farm & Water Recycler',
+    image: '/images/buildings/life-support.jpg',
     category: 'Survival',
     priority: 'Essential',
     description:
@@ -1006,6 +1018,7 @@ export const MOTHERSHIP_CABINS: CabinModule[] = [
   {
     order: 3,
     name: 'Food Processing & Crew Cabins',
+    image: '/images/buildings/life-support.jpg',
     category: 'Survival',
     priority: 'Essential',
     description:
@@ -1014,7 +1027,8 @@ export const MOTHERSHIP_CABINS: CabinModule[] = [
   },
   {
     order: 4,
-    name: 'Repair Cabin',
+    name: 'Repair Cabin & Hangar',
+    image: '/images/buildings/hangar-repair.jpg',
     category: 'Utility',
     priority: 'Essential',
     description:
@@ -1023,12 +1037,48 @@ export const MOTHERSHIP_CABINS: CabinModule[] = [
   },
   {
     order: 5,
-    name: 'Recruitment Hall',
+    name: 'Recruitment Hall & Research Lab',
+    image: '/images/buildings/research-lab.jpg',
     category: 'Recruitment',
     priority: 'Mid-Game',
     description:
-      'Unlocks and manages Star Crew recruitment, allowing you to pull Epic & Legendary Champions and collect shards.',
+      'Unlocks Star Crew recruitment (Chapter 4) and Echo Hub technology trees (+18–20% compounding speed).',
     tip: 'Save recruitment tickets/cores for targeted banners or server events.',
+  },
+];
+
+export const SHIP_COMPONENTS: ShipComponentGuide[] = [
+  {
+    slot: 'Core Component',
+    image: '/images/buildings/ship-components.jpg',
+    energyMatch: 'Sets Beam (Purple) / Kinetic (Yellow) / Ion (Cyan)',
+    priority: 'Priority #1',
+    targetThreshold: 'Tier 7+',
+    notes: 'Locks in your Flagship damage identity and +5% counter bonus.',
+  },
+  {
+    slot: 'Weapon Array',
+    image: '/images/buildings/ship-components.jpg',
+    energyMatch: 'Must match Core Energy Type',
+    priority: 'Priority #2',
+    targetThreshold: 'Evenly to Tier 7',
+    notes: 'High-Energy Lasers (Beam), Railguns/Missiles (Kinetic), Particle Disruptors (Ion).',
+  },
+  {
+    slot: 'Shield & Armor Matrix',
+    image: '/images/buildings/ship-components.jpg',
+    energyMatch: 'Universal / Season 2 Magnetic Resistance',
+    priority: 'Priority #3',
+    targetThreshold: '~6,000 Mag. Res.',
+    notes: 'Crucial for surviving Season 2 endgame vessels and Port Raids.',
+  },
+  {
+    slot: 'Prismatic Empowerment',
+    image: '/images/buildings/ship-components.jpg',
+    energyMatch: '1 Primary Flagship Only',
+    priority: 'Event-Only',
+    targetThreshold: 'Day 4 / Top 100',
+    notes: 'Never spread Prismatic Cores across multiple side flagships early.',
   },
 ];
 

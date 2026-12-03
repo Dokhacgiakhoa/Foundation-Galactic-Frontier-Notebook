@@ -31,9 +31,9 @@ export function Navbar() {
   return (
     <>
       {/* Desktop Fixed Left Sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col justify-between border-r border-slate-800/80 bg-[#050812]/92 px-4 py-6 backdrop-blur-xl lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col justify-between border-r border-zinc-800 bg-[#0b0b0e]/95 px-4 py-6 backdrop-blur-xl lg:flex">
         <div>
-          <Link to="/" className="group flex items-center gap-3 rounded-2xl border border-slate-800/80 bg-slate-900/50 p-3 transition hover:border-amber-500/40">
+          <Link to="/" className="group flex items-center gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-3 transition hover:border-emerald-500/40">
             <img
               src="/images/official/game-icon.png"
               alt="Foundation: Galactic Frontier"
@@ -73,19 +73,20 @@ export function Navbar() {
           </nav>
         </div>
 
-        <div className="rounded-2xl border border-slate-800/90 bg-slate-900/60 p-4">
-          <div className="flex items-center gap-2 text-xs font-bold text-amber-300">
+        <div className="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-4">
+          <div className="flex items-center gap-2 text-xs font-bold text-emerald-400">
             <Shield className="h-4 w-4" />
             <span>[GOTG] GuardiansOfTheGalaxy</span>
           </div>
-          <p className="mt-1 text-[11px] leading-relaxed text-slate-400">
-            Lv.4 Commerce Guild · Border Region I · Chairman: <strong className="text-slate-200">IceFiend</strong>
+          <p className="mt-1 text-[11px] leading-relaxed text-white">
+            <strong className="text-emerald-400">Lv.4</strong> Commerce Guild · Border Region I · Chairman:{' '}
+            <strong>IceFiend</strong>
           </p>
         </div>
       </aside>
 
       {/* Mobile / Tablet Top Header + Drawer */}
-      <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-[#050812]/92 backdrop-blur-xl lg:hidden">
+      <header className="sticky top-0 z-50 border-b border-zinc-800 bg-[#0b0b0e]/95 backdrop-blur-xl lg:hidden">
         <div className="flex items-center justify-between px-4 py-3">
           <Link to="/" className="flex items-center gap-2.5">
             <img

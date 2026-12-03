@@ -4,12 +4,12 @@ import { GAME_OVERVIEW } from '../data/guideData';
 
 export function HeroSection() {
   return (
-    <section id="top" className="relative overflow-hidden border-b border-slate-800/70 pt-14 pb-16 sm:pt-20 sm:pb-24">
+    <section id="top" className="relative overflow-hidden border-b border-zinc-800 pt-14 pb-16 sm:pt-20 sm:pb-24">
       <div
         className="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat opacity-40"
         style={{ backgroundImage: "url('/images/official/wallpaper-1.jpg')" }}
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#060913]/75 via-[#060913]/60 to-[#060913]" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#09090b]/75 via-[#09090b]/60 to-[#09090b]" />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
