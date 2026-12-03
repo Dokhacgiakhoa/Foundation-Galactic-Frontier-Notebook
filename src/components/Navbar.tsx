@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { label: 'Champions', to: '/champions' },
   { label: 'Events (Day 1–7)', to: '/events' },
   { label: 'Mothership', to: '/mothership' },
+  { label: 'Encyclopedia', to: '/encyclopedia' },
 ];
 
 export function Navbar() {

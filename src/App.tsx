@@ -7,6 +7,7 @@ import { CombatSimulator } from './components/CombatSimulator';
 import { ChampionsDatabase } from './components/ChampionsDatabase';
 import { MothershipAndEconomy } from './components/MothershipAndEconomy';
 import { EventsAndUpdatesSection } from './components/EventsAndUpdatesSection';
+import { EncyclopediaSection } from './components/EncyclopediaSection';
 import { GiftCodesSection } from './components/GiftCodesSection';
 
 function ScrollToTop() {
@@ -31,6 +32,7 @@ export function App() {
             <Route path="/champions" element={<ChampionsDatabase />} />
             <Route path="/events" element={<EventsAndUpdatesSection />} />
             <Route path="/mothership" element={<MothershipAndEconomy />} />
+            <Route path="/encyclopedia" element={<EncyclopediaSection />} />
             <Route path="/codes" element={<GiftCodesSection />} />
             <Route path="*" element={<HomePage />} />
           </Routes>

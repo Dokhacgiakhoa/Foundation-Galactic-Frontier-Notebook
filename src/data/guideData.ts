@@ -74,6 +74,191 @@ export interface GiftCode {
   status: 'Active' | 'Event / Limited';
 }
 
+export interface ShipTierRow {
+  tier: string;
+  role: string;
+  beam: string;
+  kinetic: string;
+  ion: string;
+}
+
+export interface ResearchTreeGuide {
+  priority: number;
+  name: string;
+  whyFirst: string;
+  keyNodes: string[];
+}
+
+export interface CoreMilestone {
+  range: string;
+  phase: string;
+  unlocks: string[];
+}
+
+export interface ResourceEntry {
+  name: string;
+  category: 'Survival' | 'Upgrade' | 'Gacha & Currency';
+  usage: string;
+  source: string;
+}
+
+export const SHOP_GUIDE = {
+  f2p: [
+    {
+      shop: 'Black Market Trader (4x/day on ship)',
+      buy: 'Up to 50% discounted Speed-ups, rare progression items & AP-Potions using Credits.',
+      avoid: 'Never spend Credits in the regular shop—it is a value trap.',
+    },
+    {
+      shop: 'Guild Shop',
+      buy: 'Rare Upgrade Manuals, Component Blueprints, and core progression materials.',
+      avoid: 'Random basic resource packs (Food, Water, Metal).',
+    },
+    {
+      shop: 'Glory / Valor / PvP Shop',
+      buy: 'Champion Shards and specialized components matching your 1 primary Flagship energy type.',
+      avoid: 'Splitting purchases across Beam, Kinetic, and Ion simultaneously.',
+    },
+    {
+      shop: 'Appearance Shop',
+      buy: 'Hold tokens indefinitely or buy skins that grant account-wide collection stat bonuses.',
+      avoid: 'Impulse cosmetic buys without stat/event value.',
+    },
+  ],
+  p2wPriority: [
+    {
+      rank: '#1',
+      item: 'Champion Pass (Seasonal Track)',
+      reason: 'Highest cost-to-reward ratio for Potential Crystals and Champion upgrades.',
+    },
+    {
+      rank: '#2',
+      item: 'Black Card Membership',
+      reason: 'Permanent progression QoL: +1 Research Slot, +1 daily Ruin Excavation, +1 daily Shrine reward.',
+    },
+    {
+      rank: '#3',
+      item: 'Value Monthly Card',
+      reason: 'Instant rewards, daily RNG box, and priceless AP-Potions for stamina-heavy ranking events.',
+    },
+    {
+      rank: '#4',
+      item: 'Extra Build / Battle Queues & Targeted Event Packs',
+      reason: 'Unlocking up to the 4th Battle Queue and buying Prismatic Core / Flagship packs only during Top 100 / Arms Race.',
+    },
+  ],
+};
+
+export const RESEARCH_TREES: ResearchTreeGuide[] = [
+  {
+    priority: 1,
+    name: 'Economic Development (Priority #1)',
+    whyFirst:
+      'Compounds across every future timer and funds 30M–40M+ late-game upgrades. Neglecting Economy causes massive resource walls.',
+    keyNodes: [
+      'Research Speed & Building Speed (+18–20% compounding timer reduction)',
+      'Cutting Edge Instruments (Tier 4 mid-ranks — grab before pivoting)',
+      'Trading Income (scales daily trade returns)',
+    ],
+  },
+  {
+    priority: 2,
+    name: 'Commerce Guild Duel',
+    whyFirst:
+      'Unlocks alliance chest milestones and boosts Guild Mobilization / Duel point efficiency.',
+    keyNodes: ['Unlock all 9 Reward Chests', 'Mobilization Expert point multipliers'],
+  },
+  {
+    priority: 3,
+    name: 'Flagship & Combat Craft',
+    whyFirst:
+      'Maxed research with lower-tier ships beats rushed high-tier ships with weak research. Prioritize survivability first.',
+    keyNodes: ['HP Pools & Armor', 'Command Slots / Fleet Capacity', 'Energy-Type Damage'],
+  },
+  {
+    priority: 4,
+    name: 'Combat Craft Modifications (Endgame)',
+    whyFirst:
+      'Required for Tier 7 upgrades and late-game GvG computational days once your economic engine is maxed.',
+    keyNodes: ['Tier 7 Ship Modifications', 'Magnetic Resistance (Season 2 ~6,000 target)'],
+  },
+];
+
+export const SHIP_TIERS: ShipTierRow[] = [
+  { tier: 'T1', role: 'Base Introductory Fighters', beam: 'Spindle K93', kinetic: 'Maia', ion: 'Double-Edged Sword' },
+  { tier: 'T2', role: 'Early-Game Progression Craft', beam: 'Gazer G21', kinetic: 'Beggar', ion: 'Garrison' },
+  { tier: 'T3', role: 'Mid-Tier Specialized Craft', beam: 'Solar Flare T32', kinetic: 'Flagellant 56', ion: 'Raven' },
+  { tier: 'T4', role: 'Advanced Mid-Game Starfighters', beam: 'Sun Spot Zu', kinetic: 'Army Ant GI', ion: 'NYX 96' },
+  { tier: 'T5', role: 'Endgame Heavy Combat Craft', beam: 'Scarab', kinetic: 'Misfortune', ion: 'T5 Ionic Variant' },
+];
+
+export const CORE_PROGRESSION: CoreMilestone[] = [
+  {
+    range: 'Lv 1 – 10',
+    phase: 'Survival & Recruitment Foundation',
+    unlocks: [
+      'Oxygen Farm, Water Recycler, Food Processing, Crew Cabins & Repair Cabin',
+      'Recruitment Hall (Chapter 4 — unlocks Venturous Recruitment)',
+      'T1–T2 Combat Craft & early Planetary Port claims',
+    ],
+  },
+  {
+    range: 'Lv 11 – 20',
+    phase: 'Mid-Game Expansion & Trade Network',
+    unlocks: [
+      'Higher Champion & Flagship level caps + Mothership Nexus',
+      'T3–T4 Combat Craft hangars & expanded Rally troop capacity',
+      'Level 2–3 Planetary Ports & full Research Lab (Echo Hub) trees',
+    ],
+  },
+  {
+    range: 'Lv 21 – 30',
+    phase: 'Pre-Endgame & Heavy Fleets',
+    unlocks: [
+      'T5 Combat Craft manufacturing (Scarab / Misfortune)',
+      'High-tier Star Port & Level 4+ PvP Border Region readiness',
+      'Heavy Flagship component thresholds (up to Tier 7)',
+    ],
+  },
+  {
+    range: 'Lv 31 – 35 (Max)',
+    phase: 'Epoch of Fusion Seed Endgame',
+    unlocks: [
+      'Level 35 Buildings & Fusion Seed Refineries / Reactors',
+      '4th Battle Queue for multi-front fleet operations',
+      'Sustained T5/T6+ shipyard output & Season 2 (~6,000 Magnetic Resistance) readiness',
+    ],
+  },
+];
+
+export const RESOURCES_AND_MARKET: ResourceEntry[] = [
+  { name: 'Food', category: 'Survival', usage: 'Crew survival & leveling up Champions', source: 'Food Processing Cabin, Missions, Map' },
+  { name: 'Water & Oxygen', category: 'Survival', usage: 'Mothership life support; prevents crew emergencies', source: 'Water Recycler & Oxygen Farm' },
+  { name: 'Ice Shards', category: 'Survival', usage: 'Put out onboard fires & rescue crew', source: 'Large Ice Ore nodes on Star Map' },
+  { name: 'Metal Shards', category: 'Upgrade', usage: 'Fleet repairs, hull & cabin upgrades', source: 'Large Metal Ore nodes, Trade' },
+  { name: 'Galactic Coins', category: 'Gacha & Currency', usage: 'Trading, shop purchases & commissions (boosted by Holly Nico)', source: 'Trade Routes, Home Port, Commissions' },
+  { name: 'Credits (Premium)', category: 'Gacha & Currency', usage: 'Spend ONLY at Black Market Trader (up to 50% off)', source: 'Events, Achievements, Monthly Cards' },
+  { name: 'Prismatic Cores', category: 'Upgrade', usage: 'Empower Flagship components (save for Day 4 / Top 100)', source: 'Events, Shop, Milestones' },
+  { name: 'Echo Modules & Echoes of Deep Space', category: 'Upgrade', usage: 'Mothership Nexus upgrades & breakthroughs (Day 3)', source: 'Exploration, Events, Commissions' },
+  { name: 'Computational Components', category: 'Upgrade', usage: 'Flagship & late-game tech upgrades (Day 4)', source: 'Events, Guild Shop, Milestones' },
+  { name: 'Venturous Memory & Deep Space Beacons', category: 'Gacha & Currency', usage: 'Champion & Crew recruitment banners', source: 'Events, 8-Day Login, Shop' },
+  { name: 'Cocoon Crystals & AP-Potions', category: 'Gacha & Currency', usage: 'Champion progression & event stamina refills', source: 'Calamity (5/day), Value Monthly Card' },
+];
+
+export const GACHA_AND_TRADE = {
+  gacha: [
+    'Unlock: Recruitment Hall (Chapter 4) unlocks Venturous Recruitment.',
+    'Currencies: Venturous Memory (permanent banner) & Deep Space Beacons / Starry Tickets (crew & limited banners).',
+    '10-Pull Pity: Every 10 summons guarantees at least 1 Epic or Legendary reward (full Champion or Shards).',
+    'Duplicate Shards: Duplicate pulls convert into Champion Fragments/Shards used for Promotion—promoted S/A units often beat unpromoted 0-star SSS units.',
+  ],
+  tradeAndMarket: [
+    'Black Market Trader: Appears aboard your ship ~4 times/day offering up to 50% discounts on speed-ups and rare items—best place for F2P Credits.',
+    'Home Port & Trade Routes: Settling a Home Port unlocks passive income and convoy staging; defend convoys in Trade Route Defense for Blueprint – Opportunity.',
+    'Trader Commissions: Stack completed commissions (boosted by Murphy Riley) and claim them on Day 2 or Day 4 ranking windows.',
+  ],
+};
+
 export interface GameEventGuide {
   id: string;
   name: string;

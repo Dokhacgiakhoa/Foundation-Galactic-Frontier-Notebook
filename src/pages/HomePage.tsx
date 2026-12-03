@@ -40,6 +40,13 @@ const DIRECTORY_CARDS = [
     accent: 'text-emerald-400 border-emerald-500/30',
   },
   {
+    to: '/encyclopedia',
+    title: 'Encyclopedia (F2P/P2W, Tech & Gacha)',
+    desc: 'F2P/P2W Shop guide, Core Lv 1–35, Research Lab priority, T1–T5 Ship Tiers, Resources, Black Market & Pity.',
+    icon: ArrowRight,
+    accent: 'text-amber-400 border-amber-500/30',
+  },
+  {
     to: '/codes',
     title: 'Active Gift Codes',
     desc: 'One-click copy codes (FOUNDATION, FURTHERFUTURE, PLAYONPC2026) and step-by-step redemption guide.',
