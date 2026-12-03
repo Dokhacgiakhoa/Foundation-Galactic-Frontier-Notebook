@@ -608,14 +608,14 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'evan-rogers',
     name: 'Evan Rogers',
-    image: '/images/official/hero-profile-1.png',
+    image: '/images/champions/evan-rogers.jpg',
     tier: 'SSS',
     rarity: 'Legendary',
     energyTypes: ['Beam'],
-    role: 'Balanced Attacker / Beam Specialist',
-    scaling: 'ATK & Beam Amplification',
+    role: 'Cunning Shooter · Beam Attacker',
+    scaling: 'Formation ATK & Beam Amplification',
     spaceCombat:
-      'Active "High-Energy Lasers" deals heavy sustained beam damage over time. Passives "Beam Amplification" and "Glacial Hunt" ramp his attack power in longer fights.',
+      'Active "Hunting Time": Fires 2 High-Energy Lasers for 2s dealing Formation ATK × 250% every 0.2s (2,500% total).',
     groundCombat:
       '"Killing Machine" converts normal attacks into heavy multi-hit melee strikes with continuously scaling output.',
     verdict: 'Premier DPS anchor for any Beam-focused flagship fleet.',
@@ -623,14 +623,14 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'zora-domini',
     name: 'Zora Domini',
-    image: '/images/official/hero-profile-8.png',
+    image: '/images/champions/zora-domini.jpg',
     tier: 'SSS',
     rarity: 'Legendary',
     energyTypes: ['Kinetic'],
-    role: 'Kinetic DPS / Missile Strategist',
-    scaling: 'INT & Missile AoE',
+    role: 'Governor · Kinetic Missile DPS',
+    scaling: 'Formation INT & Thermal Swarmers',
     spaceCombat:
-      '"Unyielding Decree" launches thermal swarmers for massive wide-area AoE damage; "Vengeful Gaze" amplifies kinetic/missile flagship stats.',
+      'Active "Unyielding Decree": Fires 8 Thermal Swarmer Missiles dealing Formation INT × 300% each (2,400% total; Awakening: 11 missiles).',
     groundCombat:
       '"Vortex of Order" pulls grouped enemies together before detonating for heavy INT-based burst.',
     verdict: 'Mandatory core carry for Kinetic fleets and mob-clearing ground missions.',
@@ -653,32 +653,32 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'lily',
     name: 'Lily',
-    image: '/images/official/champ-imperial.png',
+    image: '/images/champions/lily.jpg',
     tier: 'SSS',
     rarity: 'Legendary',
-    energyTypes: ['Ion', 'Beam'],
-    role: 'Dual-Synergy Hypercarry',
-    scaling: 'Multi-Fleet Versatility',
+    energyTypes: ['Ion'],
+    role: 'Blast Geek · Ion Hypercarry',
+    scaling: 'Formation ATK AoE Storm',
     spaceCombat:
-      'Rare dual-affinity versatility fitting seamlessly into both top-tier Ion and Beam compositions.',
+      'Active "Rupture Effect": Triggers 3 high-energy Ion explosions dealing Formation ATK × 680% each (2,040% total).',
     groundCombat:
       'High burst and reliable skill uptime across both single-target and wave encounters.',
-    verdict: 'One of the highest-value pulls in the game due to dual-type flexibility.',
+    verdict: 'Premier Ion AoE hypercarry for endgame fleets.',
   },
   {
     id: 'aliya',
     name: 'Aliya',
-    image: '/images/official/hero-profile-9.png',
+    image: '/images/champions/aliya.jpg',
     tier: 'S',
     rarity: 'Legendary',
-    energyTypes: ['Beam', 'Kinetic'],
-    role: 'Hybrid Defender / Healer & Buffer',
-    scaling: 'ATK + DEF Hybrid & Beam Sync',
+    energyTypes: ['Beam'],
+    role: 'Fist of Luminism · Beam Enabler',
+    scaling: 'Formation INT & Beam Sync',
     spaceCombat:
-      'Deals damage while healing friendly targets. "Beam Sync" boosts team-wide beam ability damage by 10% for a critical burst window.',
+      'Active "Guiding Principles": Commands 2 Energy Cannons over 1.5s dealing Formation INT × 200% every 0.3s (1,000% total) and grants Beam Sync.',
     groundCombat:
       '"Reinforced Kick" delivers multi-stage AoE melee damage scaling off both ATK and DEF.',
-    verdict: 'Essential sustain-tank hybrid; pairs best with Evan Rogers in Beam fleets.',
+    verdict: 'Essential Beam Sync enabler; pairs best with Evan Rogers in Beam fleets.',
   },
   {
     id: 'jodie-beart',
@@ -713,17 +713,17 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'eva-von-trier',
     name: 'Eva von Trier',
-    image: '/images/champions/champ-silver.jpg',
+    image: '/images/champions/eva-von-trier.jpg',
     tier: 'S',
     rarity: 'Legendary',
-    energyTypes: ['Kinetic', 'Beam'],
-    role: 'Tactical Support / Sub-DPS',
-    scaling: 'Kinetic & Beam Support',
+    energyTypes: ['Kinetic'],
+    role: 'Warden · Kinetic Rocket DPS',
+    scaling: 'Formation INT & Kinetic Overload',
     spaceCombat:
-      'Frequently paired with Zora Domini to round out Kinetic missile fleets with extra utility and damage.',
+      'Active "Tough Love": Launches 6 Kinetic Armor-Piercing Rockets dealing Formation INT × 210% each (1,260% total) and grants Kinetic Overload.',
     groundCombat:
       'Dependable crowd control and steady damage in prolonged landing stages.',
-    verdict: 'Strong S-tier support-striker for Kinetic and hybrid fleets.',
+    verdict: 'Core S-tier Kinetic partner for Zora Domini.',
   },
   {
     id: 'cocoon',
@@ -803,17 +803,17 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'lani-verita',
     name: 'Lani Verita',
-    image: '/images/champions/champ-glasses.jpg',
+    image: '/images/champions/lani-verita.jpg',
     tier: 'B',
     rarity: 'Epic',
-    energyTypes: ['Ion', 'Kinetic'],
-    role: 'Starter Tactician',
-    scaling: 'Early Utility',
+    energyTypes: ['Kinetic'],
+    role: 'Secret Police · Kinetic Missile Striker',
+    scaling: 'Formation ATK Missiles',
     spaceCombat:
-      'Entry-level option for filling early Ion or Kinetic slots.',
+      'Active "Hot Pursuit": Fires 5 Thermal Missiles dealing Formation ATK × 124% each (620% total; Awakening: 6 missiles).',
     groundCombat:
-      'Adequate for Chapter 1–3 landing missions; do not over-invest shards.',
-    verdict: 'Temporary stepping stone.',
+      'Adequate for Chapter 1–3 landing missions; do not over-invest shards late game.',
+    verdict: 'Solid early-game Epic Kinetic missile filler.',
   },
   {
     id: 'riian-dessos',
@@ -823,9 +823,9 @@ export const CHAMPIONS: Champion[] = [
     rarity: 'Epic',
     energyTypes: ['Kinetic'],
     role: 'Space Cowboy · Kinetic Starter',
-    scaling: 'Early Kinetic Resonance',
+    scaling: 'Formation ATK Rockets',
     spaceCombat:
-      'Helps activate basic Kinetic resonance early in Chapter 1–4.',
+      'Active "Blazing Ammunition": Fires 4 Kinetic Rockets dealing Formation ATK × 124% each (496% total).',
     groundCombat:
       'Fast sidearm skirmisher; outscaled by Zora Domini and Eva von Trier.',
     verdict: 'Replace as soon as you pull higher-tier Kinetic champions.',
