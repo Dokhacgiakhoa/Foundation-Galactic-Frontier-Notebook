@@ -158,7 +158,7 @@ export function CombatSimulator() {
                   <img
                     src={ship.image}
                     alt={`${ship.name} ${ship.energyType} Flagship`}
-                    className="h-44 w-full object-cover"
+                    className="aspect-[3/2] w-full object-cover"
                     loading="lazy"
                   />
                   <div className="p-5">
