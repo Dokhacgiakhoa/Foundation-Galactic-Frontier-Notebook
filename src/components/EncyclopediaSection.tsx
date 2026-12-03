@@ -124,7 +124,7 @@ export function EncyclopediaSection() {
                 <img
                   src="/images/buildings/energy-core.jpg"
                   alt="Mothership Energy Core"
-                  className="h-44 w-full rounded-xl object-cover"
+                  className="aspect-video w-full rounded-xl object-cover"
                 />
               </div>
               <div className="mb-2 flex items-center gap-2 text-emerald-400">
@@ -154,9 +154,9 @@ export function EncyclopediaSection() {
             <div className="space-y-4 lg:col-span-6">
               <div className="glass-panel overflow-hidden rounded-2xl p-2">
                 <img
-                  src="/images/buildings/research-lab.jpg"
-                  alt="Research Lab Echo Hub"
-                  className="h-44 w-full rounded-xl object-cover"
+                  src="/images/official/fleet-jump-gate.png"
+                  alt="Research Lab & Fleet Tech"
+                  className="aspect-video w-full rounded-xl object-cover"
                 />
               </div>
               <div className="mb-2 flex items-center gap-2 text-emerald-400">
@@ -310,23 +310,23 @@ export function EncyclopediaSection() {
 
         {tab === 'galaxy-enemies' && (
           <div className="space-y-8">
-            <div className="grid gap-6 lg:grid-cols-2">
-              <div className="glass-panel overflow-hidden rounded-2xl bg-zinc-950/80 p-3">
+            <div className="grid items-center gap-6 lg:grid-cols-2">
+              <div className="glass-panel overflow-hidden rounded-2xl p-3">
                 <img
                   src="/images/official/galaxy-map.jpg"
                   alt="Official Galaxy Map: Border Regions I-IV, Core Regions I-II, Abyss Region"
-                  className="mx-auto max-h-96 w-full rounded-xl object-contain"
+                  className="mx-auto aspect-square w-full max-w-md rounded-xl object-cover"
                   loading="lazy"
                 />
                 <p className="mt-2 text-center font-mono text-xs text-zinc-300">
                   Official Galaxy Map: Border Regions I–IV · Core Regions I–II · Abyss Region (Systems Lv 1–9)
                 </p>
               </div>
-              <div className="glass-panel overflow-hidden rounded-2xl bg-zinc-950/80 p-3">
+              <div className="glass-panel overflow-hidden rounded-2xl p-3">
                 <img
                   src="/images/official/port-battle-orbit.png"
                   alt="Capital Warship & Fleet Battle in Planetary Orbit"
-                  className="mx-auto max-h-96 w-full rounded-xl object-contain"
+                  className="aspect-[3/2] w-full rounded-xl object-cover"
                   loading="lazy"
                 />
                 <p className="mt-2 text-center font-mono text-xs text-zinc-300">

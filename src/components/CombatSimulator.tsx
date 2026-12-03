@@ -198,12 +198,10 @@ export function CombatSimulator() {
             </p>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid items-start gap-5 md:grid-cols-2 lg:grid-cols-4">
             {SHIP_COMPONENTS.map((comp) => (
               <div key={comp.slot} className="glass-panel overflow-hidden rounded-2xl">
-                <div className="flex h-52 w-full items-center justify-center border-b border-zinc-800 bg-zinc-950/90 p-2">
-                  <img src={comp.image} alt={comp.slot} className="h-full w-full object-contain" loading="lazy" />
-                </div>
+                <img src={comp.image} alt={comp.slot} className="w-full h-auto border-b border-zinc-800 object-cover" loading="lazy" />
                 <div className="p-4">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="font-display text-base font-bold text-white">{comp.slot}</h3>

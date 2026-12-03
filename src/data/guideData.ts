@@ -1115,7 +1115,7 @@ export const MOTHERSHIP_CABINS: CabinModule[] = [
   {
     order: 5,
     name: 'Recruitment Hall & Research Lab',
-    image: '/images/buildings/research-lab.jpg',
+    image: '/images/official/fleet-jump-gate.png',
     category: 'Recruitment',
     priority: 'Mid-Game',
     description:
@@ -1151,7 +1151,7 @@ export const SHIP_COMPONENTS: ShipComponentGuide[] = [
   },
   {
     slot: 'Prismatic Empowerment',
-    image: '/images/buildings/ship-components.jpg',
+    image: '/images/buildings/energy-core.jpg',
     energyMatch: '1 Primary Flagship Only',
     priority: 'Event-Only',
     targetThreshold: 'Day 4 / Top 100',
