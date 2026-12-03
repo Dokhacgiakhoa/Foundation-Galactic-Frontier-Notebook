@@ -14,7 +14,7 @@ const CATEGORIES: Array<'All' | GameEventGuide['category']> = [
 export function EventsAndUpdatesSection() {
   const [scope, setScope] = useState<'All' | 'Guild' | 'Solo'>('All');
   const [category, setCategory] = useState<'All' | GameEventGuide['category']>('All');
-  const [activeDay, setActiveDay] = useState<string>(DAY_BY_DAY_EVENTS[0].day);
+  const [activeDay, setActiveDay] = useState<string>('Day 3');
 
   const filteredEvents = GAME_EVENTS.filter((ev) => {
     const matchScope = scope === 'All' || ev.scope === scope;
@@ -33,12 +33,21 @@ export function EventsAndUpdatesSection() {
             Events &amp; Patch Intel
           </div>
           <h1 className="font-display text-3xl font-bold text-white sm:text-4xl">
-            Solo &amp; Guild Events · Day 1–4+ Playbook
+            Event Calendar · Solo &amp; Guild Events · Day 1–7 Playbook
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-slate-400 sm:text-base">
-            Master multi-day ranking events (Day 1, Day 2, Day 3, Day 4+), coordinate Guild Wars like Port Raid and
-            Shadowfront, and track Season 2 updates.
+            Complete guide for Project Daybreak (Days 1–7), 8-Day Login, Vault Trial, Guild Arms Race, Port Raid,
+            Shadowfront, Trade Route Defense, and Calamity.
           </p>
+        </div>
+
+        <div className="mb-8 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-100 sm:text-sm">
+          <strong className="font-bold text-amber-300">Server Status Tip (Day 3 → Day 4 Reset):</strong> On{' '}
+          <strong>Day 3</strong>, finish Research Lab tech speed-ups, Deep Space Beacons, and Echo Modules—and{' '}
+          <strong className="underline decoration-amber-400">
+            hold all Flagship Blueprints, Prismatic Cores, and stacked Commissions
+          </strong>{' '}
+          until the <strong>Day 4</strong> reset hits!
         </div>
 
         {/* Day-by-Day Multi-Day Event Playbook */}
