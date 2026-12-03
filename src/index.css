@@ -38,3 +38,7 @@
   backdrop-filter: blur(14px);
   border: 1px solid rgba(63, 63, 70, 0.65);
 }
+
+main img {
+  cursor: zoom-in;
+}

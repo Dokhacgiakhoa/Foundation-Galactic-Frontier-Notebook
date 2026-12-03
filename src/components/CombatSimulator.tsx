@@ -208,11 +208,13 @@ export function CombatSimulator() {
             </p>
           </div>
 
-          <div className="grid items-start gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-4">
             {SHIP_COMPONENTS.map((comp) => (
-              <div key={comp.slot} className="glass-panel overflow-hidden rounded-2xl">
-                <img src={comp.image} alt={comp.slot} className="w-full h-auto border-b border-zinc-800 object-cover" loading="lazy" />
-                <div className="p-4">
+              <div key={comp.slot} className="glass-panel flex flex-col overflow-hidden rounded-2xl">
+                <div className="aspect-[4/3] w-full overflow-hidden border-b border-zinc-800 bg-zinc-950/90 p-2">
+                  <img src={comp.image} alt={comp.slot} className="h-full w-full object-contain" loading="lazy" />
+                </div>
+                <div className="flex flex-1 flex-col justify-between p-4">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="font-display text-base font-bold text-white">{comp.slot}</h3>
                     <span className="rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-400">
