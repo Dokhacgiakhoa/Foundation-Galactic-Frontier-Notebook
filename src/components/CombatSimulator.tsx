@@ -177,6 +177,67 @@ export function CombatSimulator() {
             })}
           </div>
         </div>
+
+        {/* Fleet Building & Component Selection Guidelines */}
+        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+          <div className="glass-panel rounded-2xl p-6">
+            <span className="font-mono text-xs uppercase tracking-widest text-amber-400">
+              Guideline // Fleet Building &amp; Placement
+            </span>
+            <h3 className="mt-1 font-display text-2xl font-bold text-white">How to Build a Winning Fleet</h3>
+            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-300">
+              <li>
+                <strong className="text-white">1. One Primary Fleet First:</strong> Never split rare resources across
+                multiple side fleets early. Pour upgrades into <strong>1 primary Flagship</strong> and 1 main combat
+                march.
+              </li>
+              <li>
+                <strong className="text-white">2. 3-Hero Matching Bonus:</strong> Assigning <strong>3 Champions</strong>{' '}
+                of the same Energy Type as your Flagship grants{' '}
+                <strong className="text-emerald-300">+20% ATK, DEF, and INT</strong> (2 matching = +10%).
+              </li>
+              <li>
+                <strong className="text-white">3. Frontline vs. Rearline Placement:</strong> Put high-DEF/tank
+                champions in the front slots to absorb hits, and protect squishy Beam dealers or Ionic disruptors in the
+                rear slots.
+              </li>
+              <li>
+                <strong className="text-white">4. Keep Hangars Leveled:</strong> Always upgrade your Combat Craft
+                Hangars (T4/T5 ships) alongside your Flagship—empty or under-leveled hangars bottleneck your total Fleet
+                Power.
+              </li>
+            </ul>
+          </div>
+
+          <div className="glass-panel rounded-2xl p-6">
+            <span className="font-mono text-xs uppercase tracking-widest text-sky-400">
+              Guideline // Ship Components &amp; Blueprints
+            </span>
+            <h3 className="mt-1 font-display text-2xl font-bold text-white">How to Choose &amp; Upgrade Components</h3>
+            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-300">
+              <li>
+                <strong className="text-white">1. Core Component Sets Your Identity:</strong> Your Flagship&apos;s Core
+                Component locks in your damage style (<strong>Beam, Kinetic, or Ion</strong>). Match all weapon/shield
+                components to that same style.
+              </li>
+              <li>
+                <strong className="text-white">2. Push Evenly to Tier Thresholds:</strong> Upgrade your primary
+                Flagship&apos;s components evenly toward major tier milestones (e.g., <strong>Tier 7</strong>) rather
+                than maxing one slot and leaving others at Tier 1.
+              </li>
+              <li>
+                <strong className="text-white">3. Hoard Prismatic Cores &amp; Blueprints:</strong> Save rare
+                Prismatic Cores and Component Blueprints for Flagship / Arms Race milestone days instead of spending
+                them randomly.
+              </li>
+              <li>
+                <strong className="text-white">4. Season 2 Magnetic Resistance:</strong> As your server enters Season
+                2, prioritize components and tech that build toward <strong>~6,000 Magnetic Resistance</strong> for
+                endgame system vessels.
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   );

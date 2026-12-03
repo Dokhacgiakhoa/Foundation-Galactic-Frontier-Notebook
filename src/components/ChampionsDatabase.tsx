@@ -71,6 +71,42 @@ export function ChampionsDatabase() {
           ))}
         </div>
 
+        {/* Champion Leveling & Promotion Guidelines */}
+        <div className="glass-panel mb-8 grid gap-4 rounded-2xl border border-amber-500/30 p-5 md:grid-cols-3">
+          <div>
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-amber-400">
+              Rule 1 // Leveling Order
+            </span>
+            <h3 className="mt-1 font-display text-base font-bold text-white">DPS Carry → Healer → Tank</h3>
+            <p className="mt-1 text-xs leading-relaxed text-slate-300">
+              Channel 100% of your <strong>Food &amp; Training Manuals</strong> into one 3-hero core squad. Max your
+              primary DPS carry first (e.g., Evan Rogers, Zora Domini, Ajita, or Lily), followed closely by your healer
+              (Aliya, or Klara for early F2P).
+            </p>
+          </div>
+          <div>
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-sky-400">
+              Rule 2 // Promotion &gt; Raw Rarity
+            </span>
+            <h3 className="mt-1 font-display text-base font-bold text-white">Promoted S/A Beats Unpromoted SSS</h3>
+            <p className="mt-1 text-xs leading-relaxed text-slate-300">
+              Promotion unlocks critical passive skills and raises stat caps. A well-promoted S-tier or A-tier Champion
+              matching your Flagship&apos;s Energy Type often outperforms an unpromoted 0-star SSS unit.
+            </p>
+          </div>
+          <div>
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+              Rule 3 // Economy Crew Specialists
+            </span>
+            <h3 className="mt-1 font-display text-base font-bold text-white">Holly Nico · Boca Lopa · Murphy Riley</h3>
+            <p className="mt-1 text-xs leading-relaxed text-slate-300">
+              Beyond combat carries, prioritize pulling &amp; slotting <strong>Holly Nico</strong> (Galactic Coins),{' '}
+              <strong>Boca Lopa</strong> (Research speed), and <strong>Murphy Riley</strong> (Trader commissions) in
+              Day 3+ Nexus/Crew setups.
+            </p>
+          </div>
+        </div>
+
         <div className="glass-panel mb-8 flex flex-col gap-4 rounded-2xl p-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />

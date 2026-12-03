@@ -128,9 +128,31 @@ export function MothershipAndEconomy() {
               </div>
 
               <div className="glass-panel rounded-2xl p-5 text-xs leading-relaxed text-slate-300">
-                <strong className="mb-1.5 block text-sm text-white">Encyclopedia Galactica</strong>
-                Whenever you are unsure about a mission requirement, map system, or upgrade prerequisite, consult the
-                in-game <em>Encyclopedia Galactica</em>—it serves as your live reference database.
+                <strong className="mb-1.5 block text-sm text-white">Exact 6-Step Building Priority Order</strong>
+                <ol className="space-y-1.5 text-slate-300">
+                  <li>
+                    <strong className="text-amber-300">1. Energy Core:</strong> Always #1 priority—gates every room and
+                    level cap.
+                  </li>
+                  <li>
+                    <strong className="text-emerald-300">2. Life Support:</strong> Oxygen, Water &amp; Food Processing
+                    (Food levels Champions!).
+                  </li>
+                  <li>
+                    <strong className="text-sky-300">3. Crew Cabins:</strong> Boosts construction speed &amp; habitation.
+                  </li>
+                  <li>
+                    <strong className="text-sky-300">4. Repair Cabins:</strong> Fleet recovery via Metal Shards.
+                  </li>
+                  <li>
+                    <strong className="text-purple-300">5. Expansion:</strong> Recruitment Hall, Research Lab &amp; Guild
+                    Office.
+                  </li>
+                  <li>
+                    <strong className="text-rose-300">6. Combat Modules:</strong> Cannons &amp; Turrets LAST—build after
+                    economy is stable, and queue long builds before sleep/work.
+                  </li>
+                </ol>
               </div>
             </div>
           </div>
