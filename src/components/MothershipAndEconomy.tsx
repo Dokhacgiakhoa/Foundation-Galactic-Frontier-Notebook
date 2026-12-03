@@ -57,27 +57,27 @@ export function MothershipAndEconomy() {
         </div>
 
         <div className="mb-8 grid gap-4 md:grid-cols-3">
-          <div className="glass-panel overflow-hidden rounded-2xl p-2">
+          <div className="glass-panel overflow-hidden rounded-2xl bg-zinc-950/80 p-2">
             <img
               src="/images/official/feature-1.jpg"
               alt="Mothership Simulation & Cabins"
-              className="h-40 w-full rounded-xl object-cover"
+              className="h-72 w-full rounded-xl object-contain"
               loading="lazy"
             />
           </div>
-          <div className="glass-panel overflow-hidden rounded-2xl p-2">
+          <div className="glass-panel overflow-hidden rounded-2xl bg-zinc-950/80 p-2">
             <img
               src="/images/official/feature-2.jpg"
               alt="3-Hero Landing Shooter Combat"
-              className="h-40 w-full rounded-xl object-cover"
+              className="h-72 w-full rounded-xl object-contain"
               loading="lazy"
             />
           </div>
-          <div className="glass-panel overflow-hidden rounded-2xl p-2">
+          <div className="glass-panel overflow-hidden rounded-2xl bg-zinc-950/80 p-2">
             <img
               src="/images/official/feature-3.jpg"
               alt="Fleet Strategy & Galaxy Wars"
-              className="h-40 w-full rounded-xl object-cover"
+              className="h-72 w-full rounded-xl object-contain"
               loading="lazy"
             />
           </div>
@@ -92,7 +92,7 @@ export function MothershipAndEconomy() {
                     <img
                       src={cabin.image}
                       alt={cabin.name}
-                      className="h-32 w-full shrink-0 rounded-xl border border-zinc-700/70 object-cover sm:w-48"
+                      className="aspect-video w-full shrink-0 rounded-xl border border-zinc-700/70 bg-zinc-950/80 object-contain sm:w-52"
                       loading="lazy"
                     />
                     <div className="flex-1">
@@ -240,7 +240,33 @@ export function MothershipAndEconomy() {
         )}
 
         {tab === 'trade-guilds' && (
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="space-y-6">
+            <div className="grid gap-6 md:grid-cols-2">
+              <div className="glass-panel overflow-hidden rounded-2xl bg-zinc-950/80 p-3">
+                <img
+                  src="/images/official/home-port-diagram.png"
+                  alt="Player Home Port & Neutral Planet Level 1 Diagram"
+                  className="aspect-video w-full rounded-xl object-contain"
+                  loading="lazy"
+                />
+                <p className="mt-2 text-center font-mono text-xs text-zinc-300">
+                  Official Guide: Player Home Port &amp; Neutral Planet Lv 1
+                </p>
+              </div>
+              <div className="glass-panel overflow-hidden rounded-2xl bg-zinc-950/80 p-3">
+                <img
+                  src="/images/official/port-war-sequence.jpg"
+                  alt="Port Occupation Declare War Sequence"
+                  className="aspect-video w-full rounded-xl object-contain"
+                  loading="lazy"
+                />
+                <p className="mt-2 text-center font-mono text-xs text-zinc-300">
+                  Official Guide: Port Occupation War Declaration Sequence
+                </p>
+              </div>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2">
             <div className="glass-panel rounded-2xl p-6">
               <div className="mb-3 flex items-center gap-2 text-amber-400">
                 <Coins className="h-5 w-5" />
@@ -286,6 +312,7 @@ export function MothershipAndEconomy() {
                 </li>
               </ul>
             </div>
+          </div>
           </div>
         )}
       </div>

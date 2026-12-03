@@ -608,7 +608,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'evan-rogers',
     name: 'Evan Rogers',
-    image: '/images/official/hero-1.png',
+    image: '/images/official/skill-order-ui.png',
     tier: 'SSS',
     rarity: 'Legendary',
     energyTypes: ['Beam'],
@@ -623,7 +623,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'zora-domini',
     name: 'Zora Domini',
-    image: '/images/official/hero-2.png',
+    image: '/images/official/hero-profile-8.png',
     tier: 'SSS',
     rarity: 'Legendary',
     energyTypes: ['Kinetic'],
@@ -638,7 +638,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'ajita',
     name: 'Ajita',
-    image: '/images/official/hero-3.png',
+    image: '/images/official/hero-profile-4.png',
     tier: 'SSS',
     rarity: 'Legendary',
     energyTypes: ['Ion'],
@@ -653,7 +653,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'lily',
     name: 'Lily',
-    image: '/images/official/hero-4.png',
+    image: '/images/official/champ-imperial.png',
     tier: 'SSS',
     rarity: 'Legendary',
     energyTypes: ['Ion', 'Beam'],
@@ -668,7 +668,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'aliya',
     name: 'Aliya',
-    image: '/images/official/hero-5.png',
+    image: '/images/official/hero-profile-1.png',
     tier: 'S',
     rarity: 'Legendary',
     energyTypes: ['Beam', 'Kinetic'],
@@ -683,7 +683,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'jodie-beart',
     name: 'Jodie Béart',
-    image: '/images/official/hero-6.png',
+    image: '/images/official/hero-profile-7.png',
     tier: 'S',
     rarity: 'Legendary',
     energyTypes: ['Ion'],
@@ -698,7 +698,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'doug-rockwell',
     name: 'Doug Rockwell',
-    image: '/images/official/hero-7.png',
+    image: '/images/official/hero-profile-6.png',
     tier: 'S',
     rarity: 'Legendary',
     energyTypes: ['Beam', 'Kinetic'],
@@ -713,7 +713,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'eva-von-trier',
     name: 'Eva von Trier',
-    image: '/images/official/hero-8.png',
+    image: '/images/official/hero-profile-9.png',
     tier: 'S',
     rarity: 'Legendary',
     energyTypes: ['Kinetic', 'Beam'],
@@ -728,7 +728,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'cocoon',
     name: 'Cocoon',
-    image: '/images/official/hero-9.png',
+    image: '/images/official/hero-profile-5.png',
     tier: 'A',
     rarity: 'Epic',
     energyTypes: ['Ion', 'Beam'],
@@ -743,7 +743,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'lucius-pullo',
     name: 'Lucius Pullo',
-    image: '/images/official/hero-profile-4.png',
+    image: '/images/official/champ-collage.jpg',
     tier: 'A',
     rarity: 'Epic',
     energyTypes: ['Beam', 'Kinetic'],
@@ -758,7 +758,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'kama-moai',
     name: 'Kama Moai',
-    image: '/images/official/hero-profile-5.png',
+    image: '/images/official/og-preview.png',
     tier: 'A',
     rarity: 'Epic',
     energyTypes: ['Kinetic'],
@@ -773,7 +773,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'klara',
     name: 'Klara',
-    image: '/images/official/hero-profile-6.png',
+    image: '/images/official/hero-profile-2.png',
     tier: 'B',
     rarity: 'Epic',
     energyTypes: ['Beam', 'Kinetic'],
@@ -788,7 +788,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'phade',
     name: 'Phade',
-    image: '/images/official/hero-profile-7.png',
+    image: '/images/official/champ-klara-bridge.jpg',
     tier: 'B',
     rarity: 'Epic',
     energyTypes: ['Beam'],
@@ -803,7 +803,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'lani-verita',
     name: 'Lani Verita',
-    image: '/images/official/hero-profile-8.png',
+    image: '/images/official/wallpaper-1.jpg',
     tier: 'B',
     rarity: 'Epic',
     energyTypes: ['Ion', 'Kinetic'],
@@ -818,7 +818,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'riian-dessos',
     name: 'Riian Dessos',
-    image: '/images/official/hero-profile-9.png',
+    image: '/images/official/hero-profile-3.png',
     tier: 'B',
     rarity: 'Epic',
     energyTypes: ['Ion'],
@@ -1095,7 +1095,7 @@ export const MOTHERSHIP_CABINS: CabinModule[] = [
   {
     order: 3,
     name: 'Food Processing & Crew Cabins',
-    image: '/images/buildings/life-support.jpg',
+    image: '/images/official/lv35-fusion-building.png',
     category: 'Survival',
     priority: 'Essential',
     description:
@@ -1127,7 +1127,7 @@ export const MOTHERSHIP_CABINS: CabinModule[] = [
 export const SHIP_COMPONENTS: ShipComponentGuide[] = [
   {
     slot: 'Core Component',
-    image: '/images/buildings/ship-components.jpg',
+    image: '/images/official/style-synergy-infographic.png',
     energyMatch: 'Sets Beam (Purple) / Kinetic (Yellow) / Ion (Cyan)',
     priority: 'Priority #1',
     targetThreshold: 'Tier 7+',
@@ -1135,19 +1135,19 @@ export const SHIP_COMPONENTS: ShipComponentGuide[] = [
   },
   {
     slot: 'Weapon Array',
-    image: '/images/buildings/ship-components.jpg',
+    image: '/images/official/component-upgrade-ui.jpg',
     energyMatch: 'Must match Core Energy Type',
     priority: 'Priority #2',
     targetThreshold: 'Evenly to Tier 7',
-    notes: 'High-Energy Lasers (Beam), Railguns/Missiles (Kinetic), Particle Disruptors (Ion).',
+    notes: 'In-game Component Upgrade UI (e.g., Comet 2000 – Control Cube).',
   },
   {
     slot: 'Shield & Armor Matrix',
-    image: '/images/buildings/ship-components.jpg',
+    image: '/images/official/flagship-loadout-ui.jpg',
     energyMatch: 'Universal / Season 2 Magnetic Resistance',
     priority: 'Priority #3',
     targetThreshold: '~6,000 Mag. Res.',
-    notes: 'Crucial for surviving Season 2 endgame vessels and Port Raids.',
+    notes: '5-slot Flagship Loadout (e.g., GRAM + Galaxy Zero Omni Radar).',
   },
   {
     slot: 'Prismatic Empowerment',

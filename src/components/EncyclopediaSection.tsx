@@ -310,6 +310,31 @@ export function EncyclopediaSection() {
 
         {tab === 'galaxy-enemies' && (
           <div className="space-y-8">
+            <div className="grid gap-6 lg:grid-cols-2">
+              <div className="glass-panel overflow-hidden rounded-2xl bg-zinc-950/80 p-3">
+                <img
+                  src="/images/official/galaxy-map.jpg"
+                  alt="Official Galaxy Map: Border Regions I-IV, Core Regions I-II, Abyss Region"
+                  className="mx-auto max-h-96 w-full rounded-xl object-contain"
+                  loading="lazy"
+                />
+                <p className="mt-2 text-center font-mono text-xs text-zinc-300">
+                  Official Galaxy Map: Border Regions I–IV · Core Regions I–II · Abyss Region (Systems Lv 1–9)
+                </p>
+              </div>
+              <div className="glass-panel overflow-hidden rounded-2xl bg-zinc-950/80 p-3">
+                <img
+                  src="/images/official/port-battle-orbit.png"
+                  alt="Capital Warship & Fleet Battle in Planetary Orbit"
+                  className="mx-auto max-h-96 w-full rounded-xl object-contain"
+                  loading="lazy"
+                />
+                <p className="mt-2 text-center font-mono text-xs text-zinc-300">
+                  Orbital Port Occupation &amp; Capital Fleet Engagement
+                </p>
+              </div>
+            </div>
+
             <div className="grid gap-6 md:grid-cols-2">
               {GALAXY_AND_ENEMIES.regions.map((region) => (
                 <div key={region.name} className="glass-panel rounded-2xl p-6">

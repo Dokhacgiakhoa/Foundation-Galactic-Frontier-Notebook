@@ -188,11 +188,11 @@ export function ChampionsDatabase() {
             {filtered.map((champ) => (
               <article key={champ.id} className="glass-panel flex flex-col justify-between overflow-hidden rounded-2xl">
                 <div>
-                  <div className="relative h-44 w-full overflow-hidden border-b border-zinc-800 bg-zinc-900">
+                  <div className="relative flex h-56 w-full items-center justify-center overflow-hidden border-b border-zinc-800 bg-zinc-950/90 p-2">
                     <img
                       src={champ.image}
                       alt={champ.name}
-                      className="h-full w-full object-cover object-top"
+                      className="h-full w-full object-contain"
                       loading="lazy"
                     />
                     <span
