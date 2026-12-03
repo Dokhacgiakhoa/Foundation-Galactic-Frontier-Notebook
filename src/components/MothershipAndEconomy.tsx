@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Building2, Coins, Crosshair, Flame, Shield } from 'lucide-react';
-import { MOTHERSHIP_CABINS } from '../data/guideData';
+import { Building2, Coins, Crosshair, Flame, Shield, Table2 } from 'lucide-react';
+import { ENERGY_CORE_LEVELS, MOTHERSHIP_CABINS } from '../data/guideData';
 
 type GuideTab = 'mothership' | 'landing' | 'trade-guilds';
 
@@ -164,6 +164,45 @@ export function MothershipAndEconomy() {
                     <strong>LAST</strong>—queue long builds before sleep/work.
                   </li>
                 </ol>
+              </div>
+            </div>
+
+            {/* Energy Core Level 1 to 35 Progression Table */}
+            <div className="glass-panel mt-6 overflow-hidden rounded-2xl p-6 lg:col-span-12">
+              <div className="mb-4 flex items-center gap-2 text-emerald-400">
+                <Table2 className="h-5 w-5" />
+                <h2 className="font-display text-2xl font-bold text-white">
+                  Energy Core Progression Table (Level 1 → Level 35 Max)
+                </h2>
+              </div>
+              <p className="mb-4 text-xs text-white/90 sm:text-sm">
+                Complete Energy Core power, rallied troop count, Champion cap, Flagship cap, and prerequisite gates.
+              </p>
+              <div className="max-h-[460px] overflow-auto rounded-xl border border-zinc-800">
+                <table className="w-full text-left text-xs sm:text-sm">
+                  <thead className="sticky top-0 bg-zinc-900 text-zinc-200">
+                    <tr className="border-b border-zinc-800">
+                      <th className="px-4 py-3 font-mono">Level</th>
+                      <th className="px-4 py-3 font-mono text-emerald-400">Core Power</th>
+                      <th className="px-4 py-3 font-mono text-emerald-400">Rallied Troops</th>
+                      <th className="px-4 py-3 font-mono text-emerald-400">Champ Cap</th>
+                      <th className="px-4 py-3 font-mono text-emerald-400">Flagship Cap</th>
+                      <th className="px-4 py-3">Prerequisites &amp; Notes</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-zinc-800/80 bg-zinc-950/60">
+                    {ENERGY_CORE_LEVELS.map((row) => (
+                      <tr key={row.level} className="hover:bg-zinc-900/60">
+                        <td className="px-4 py-2.5 font-mono font-bold text-white">Lv {row.level}</td>
+                        <td className="px-4 py-2.5 font-mono font-bold text-emerald-400">{row.power}</td>
+                        <td className="px-4 py-2.5 font-mono font-bold text-emerald-400">{row.ralliedTroops}</td>
+                        <td className="px-4 py-2.5 font-mono font-bold text-emerald-400">{row.championCap}</td>
+                        <td className="px-4 py-2.5 font-mono font-bold text-emerald-400">{row.flagshipCap}</td>
+                        <td className="px-4 py-2.5 text-white">{row.notes}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </div>
           </div>

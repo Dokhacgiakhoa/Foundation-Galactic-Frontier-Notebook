@@ -112,6 +112,83 @@ export interface ResourceEntry {
   source: string;
 }
 
+export interface CoreLevelRow {
+  level: string;
+  power: string;
+  ralliedTroops: number | string;
+  championCap: number | string;
+  flagshipCap: number | string;
+  notes: string;
+}
+
+export interface ChampionPromotionRow {
+  phase: string;
+  requirement: string;
+  impact: string;
+  tip: string;
+}
+
+export const ENERGY_CORE_LEVELS: CoreLevelRow[] = [
+  { level: '1', power: '0', ralliedTroops: 5, championCap: 5, flagshipCap: 1, notes: 'Starting Core' },
+  { level: '2', power: '3,870', ralliedTroops: 5, championCap: 5, flagshipCap: 10, notes: 'Level 2 requirements' },
+  { level: '3', power: '9,170', ralliedTroops: 5, championCap: 5, flagshipCap: 15, notes: 'Level 3 requirements' },
+  { level: '4', power: '14,140', ralliedTroops: 5, championCap: 5, flagshipCap: 20, notes: 'Chapter 4 Recruitment Hall' },
+  { level: '5', power: '20,490', ralliedTroops: 5, championCap: 5, flagshipCap: 25, notes: 'Level 5 requirements' },
+  { level: '6', power: '28,550', ralliedTroops: 5, championCap: 5, flagshipCap: 30, notes: 'Level 6 requirements' },
+  { level: '7', power: '38,730', ralliedTroops: 5, championCap: 5, flagshipCap: 35, notes: 'Level 7 requirements' },
+  { level: '8', power: '51,510', ralliedTroops: 5, championCap: 5, flagshipCap: 40, notes: 'Level 8 requirements' },
+  { level: '9', power: '67,450', ralliedTroops: 5, championCap: 5, flagshipCap: 45, notes: 'Level 9 requirements' },
+  { level: '10', power: '87,210', ralliedTroops: 6, championCap: 6, flagshipCap: 50, notes: 'Rallied Troop & Champ Cap +1' },
+  { level: '11', power: '111,570', ralliedTroops: 6, championCap: 6, flagshipCap: 55, notes: 'Level 11 requirements' },
+  { level: '12', power: '141,410', ralliedTroops: 6, championCap: 6, flagshipCap: 60, notes: 'Level 12 requirements' },
+  { level: '13', power: '177,740', ralliedTroops: 6, championCap: 6, flagshipCap: 65, notes: 'Level 13 requirements' },
+  { level: '14', power: '221,700', ralliedTroops: 6, championCap: 6, flagshipCap: 70, notes: 'Level 14 requirements' },
+  { level: '15', power: '274,560', ralliedTroops: 7, championCap: 7, flagshipCap: 75, notes: 'Rallied Troop & Champ Cap +1' },
+  { level: '16', power: '337,730', ralliedTroops: 7, championCap: 7, flagshipCap: 80, notes: 'Level 16 requirements' },
+  { level: '17', power: '412,750', ralliedTroops: 7, championCap: 7, flagshipCap: 85, notes: 'Level 17 requirements' },
+  { level: '18', power: '501,270', ralliedTroops: 7, championCap: 7, flagshipCap: 90, notes: 'Level 18 requirements' },
+  { level: '19', power: '605,050', ralliedTroops: 7, championCap: 7, flagshipCap: 95, notes: 'Level 19 requirements' },
+  { level: '20', power: '725,960', ralliedTroops: 8, championCap: 8, flagshipCap: 100, notes: 'Flagship Cap 100 milestone' },
+  { level: '21', power: '865,920', ralliedTroops: 8, championCap: 8, flagshipCap: 105, notes: 'Level 21 requirements' },
+  { level: '22', power: '1,026,870', ralliedTroops: 8, championCap: 8, flagshipCap: 110, notes: '1M+ Core Power milestone' },
+  { level: '23', power: '1,210,750', ralliedTroops: 9, championCap: 9, flagshipCap: 115, notes: 'Rallied Troop & Champ Cap +1' },
+  { level: '24', power: '1,419,460', ralliedTroops: 9, championCap: 9, flagshipCap: 120, notes: 'Prereq: Lv 23 Main Cannon' },
+  { level: '25', power: '1,654,780', ralliedTroops: 10, championCap: 10, flagshipCap: 125, notes: 'Prereq: Lv 24 Main Cannon + Lv 24 Beam Shipyard' },
+  { level: '26', power: '1,918,330', ralliedTroops: 10, championCap: 10, flagshipCap: 130, notes: 'Level 26 requirements' },
+  { level: '27', power: '2,211,540', ralliedTroops: 11, championCap: 11, flagshipCap: 135, notes: 'Rallied Troop & Champ Cap +1' },
+  { level: '28', power: '2,535,530', ralliedTroops: 11, championCap: 11, flagshipCap: 140, notes: 'Level 28 requirements' },
+  { level: '29', power: '2,891,110', ralliedTroops: 11, championCap: 11, flagshipCap: 145, notes: 'Level 29 requirements' },
+  { level: '30', power: '3,278,690', ralliedTroops: 12, championCap: 12, flagshipCap: 150, notes: 'Main Cannon gate · Flagship Cap 150' },
+  { level: '31–35 (Max)', power: 'Endgame Scaling', ralliedTroops: '12+', championCap: '12+', flagshipCap: '150+', notes: 'Epoch of Fusion Seed: Refineries, Reactors, 4th Battle Queue & Combat Craft Mod tech' },
+];
+
+export const CHAMPION_PROMOTION_TABLE: ChampionPromotionRow[] = [
+  {
+    phase: 'Initial Recruitment',
+    requirement: '10 Champion Shards (Fragments)',
+    impact: 'Unlocks Epic or Legendary Champion for Space & Ground Combat',
+    tip: 'Farm initial shards via Chapter Quests & 10-Pull Pity in Recruitment Hall.',
+  },
+  {
+    phase: 'Star Promotion',
+    requirement: 'Duplicate Shards + Food',
+    impact: 'Increases Star Rating, base ATK/DEF/INT & Fleet Power',
+    tip: 'Promoted S/A-tier heroes often outperform unpromoted 0-star SSS heroes.',
+  },
+  {
+    phase: 'Ability Level Caps',
+    requirement: '20+ Shards + Training Manuals',
+    impact: 'Breaks skill level caps (e.g., pushing abilities from Lv 10 to Lv 11+)',
+    tip: 'Upgrade Ground Combat skills separately from Space Combat skills.',
+  },
+  {
+    phase: 'Awakening',
+    requirement: 'Advanced Fragments & Event Items',
+    impact: 'Unlocks high-tier passive bonuses & max endgame scaling',
+    tip: 'Save shards & fragments for Top 100 Day 2 (Champions) to double-dip rewards.',
+  },
+];
+
 export const SHOP_GUIDE = {
   f2p: [
     {

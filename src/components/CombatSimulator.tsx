@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Crosshair, ShieldAlert, Swords, Zap } from 'lucide-react';
-import { ENERGY_SYSTEMS, FLAGSHIPS, SHIP_COMPONENTS, type EnergyType } from '../data/guideData';
+import { Crosshair, ShieldAlert, Swords, Table2, Zap } from 'lucide-react';
+import { ENERGY_SYSTEMS, FLAGSHIPS, SHIP_COMPONENTS, SHIP_TIERS, type EnergyType } from '../data/guideData';
 
 const ENERGY_LIST: EnergyType[] = ['Beam', 'Kinetic', 'Ion'];
 
@@ -215,6 +215,46 @@ export function CombatSimulator() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+
+        {/* Combat Craft Tier Table (T1 to T5) */}
+        <div className="glass-panel mt-14 overflow-hidden rounded-2xl p-6">
+          <div className="mb-4 flex items-center gap-2 text-emerald-400">
+            <Table2 className="h-5 w-5" />
+            <h2 className="font-display text-2xl font-bold text-white">
+              Combat Craft Tier Table (T1 → T5) &amp; Stat Scaling
+            </h2>
+          </div>
+          <p className="mb-4 text-xs text-white sm:text-sm">
+            Craft stats (<strong>HP, ATK, Speed, Load</strong>) scale exponentially per tier and multiply with{' '}
+            <strong className="text-emerald-400">+20%</strong> (3-hero) /{' '}
+            <strong className="text-emerald-400">+10%</strong> (2-hero) Champion synergy and{' '}
+            <strong className="text-emerald-400">+5%</strong> energy counter advantage.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b border-zinc-800 text-zinc-300">
+                  <th className="py-3 pr-4 font-mono">Tier</th>
+                  <th className="py-3 pr-4">Role &amp; Usage</th>
+                  <th className="py-3 pr-4 text-purple-400">Beam (Purple)</th>
+                  <th className="py-3 pr-4 text-amber-400">Kinetic (Yellow)</th>
+                  <th className="py-3 text-cyan-400">Ion (Cyan)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-zinc-800/80">
+                {SHIP_TIERS.map((row) => (
+                  <tr key={row.tier}>
+                    <td className="py-3 pr-4 font-mono font-bold text-emerald-400">{row.tier}</td>
+                    <td className="py-3 pr-4 text-white">{row.role}</td>
+                    <td className="py-3 pr-4 font-semibold text-purple-300">{row.beam}</td>
+                    <td className="py-3 pr-4 font-semibold text-amber-300">{row.kinetic}</td>
+                    <td className="py-3 font-semibold text-cyan-300">{row.ion}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
 

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Search, Sparkles, Users } from 'lucide-react';
-import { CHAMPIONS, type EnergyType, type TierRank } from '../data/guideData';
+import { Search, Sparkles, Table2, Users } from 'lucide-react';
+import { CHAMPION_PROMOTION_TABLE, CHAMPIONS, type EnergyType, type TierRank } from '../data/guideData';
 
 const TIERS: Array<'All' | TierRank> = ['All', 'SSS', 'S', 'A', 'B'];
 const ENERGIES: Array<'All' | EnergyType> = ['All', 'Beam', 'Kinetic', 'Ion'];
@@ -91,6 +91,38 @@ export function ChampionsDatabase() {
               speed), and <strong>Murphy Riley</strong> (Trader commissions) in{' '}
               <strong className="text-emerald-400">Day 3+</strong> Nexus setups.
             </p>
+          </div>
+        </div>
+
+        {/* Champion Star Promotion & Awakening Table */}
+        <div className="glass-panel mb-8 overflow-hidden rounded-2xl p-6">
+          <div className="mb-4 flex items-center gap-2 text-emerald-400">
+            <Table2 className="h-5 w-5" />
+            <h2 className="font-display text-xl font-bold text-white">
+              Champion Star Promotion, Shards &amp; Awakening Table
+            </h2>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b border-zinc-800 text-zinc-300">
+                  <th className="py-3 pr-4">Upgrading Phase</th>
+                  <th className="py-3 pr-4 text-emerald-400">Shard / Resource Cost</th>
+                  <th className="py-3 pr-4">Stat &amp; Level Cap Impact</th>
+                  <th className="py-3">Pro Tip</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-zinc-800/80">
+                {CHAMPION_PROMOTION_TABLE.map((row) => (
+                  <tr key={row.phase}>
+                    <td className="py-3 pr-4 font-semibold text-white">{row.phase}</td>
+                    <td className="py-3 pr-4 font-mono font-bold text-emerald-400">{row.requirement}</td>
+                    <td className="py-3 pr-4 text-white">{row.impact}</td>
+                    <td className="py-3 text-zinc-200">{row.tip}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
 
