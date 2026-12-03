@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Globe2, MonitorSmartphone, ShieldCheck, Sparkles } from 'lucide-react';
 import { GAME_OVERVIEW } from '../data/guideData';
 
@@ -36,20 +37,20 @@ export function HeroSection() {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="#roadmap"
+              <Link
+                to="/roadmap"
                 className="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-400"
               >
                 Start Beginner Roadmap
                 <ArrowRight className="h-4 w-4" />
-              </a>
-              <a
-                href="#champions"
+              </Link>
+              <Link
+                to="/champions"
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/70 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-amber-500/50 hover:text-amber-300"
               >
                 <BookOpen className="h-4 w-4" />
                 Browse Champion Tier List
-              </a>
+              </Link>
             </div>
           </div>
 

@@ -125,21 +125,29 @@ export function ChampionsDatabase() {
         ) : (
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {filtered.map((champ) => (
-              <article key={champ.id} className="glass-panel flex flex-col justify-between rounded-2xl p-5">
+              <article key={champ.id} className="glass-panel flex flex-col justify-between overflow-hidden rounded-2xl p-5">
                 <div>
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h3 className="font-display text-lg font-bold text-white">{champ.name}</h3>
-                        <span className="text-[11px] font-medium text-slate-400">({champ.rarity})</span>
+                  <div className="flex items-start gap-3.5">
+                    <img
+                      src={champ.image}
+                      alt={champ.name}
+                      className="h-16 w-16 shrink-0 rounded-xl border border-slate-700/80 bg-slate-900 object-cover object-top shadow-md"
+                      loading="lazy"
+                    />
+                    <div className="flex min-w-0 flex-1 items-start justify-between gap-2">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <h3 className="font-display text-lg font-bold text-white">{champ.name}</h3>
+                          <span className="text-[11px] font-medium text-slate-400">({champ.rarity})</span>
+                        </div>
+                        <p className="mt-0.5 text-xs font-medium text-amber-300/90">{champ.role}</p>
                       </div>
-                      <p className="mt-0.5 text-xs font-medium text-amber-300/90">{champ.role}</p>
+                      <span
+                        className={`shrink-0 rounded-lg border px-2.5 py-1 font-mono text-xs font-bold ${TIER_STYLES[champ.tier]}`}
+                      >
+                        {champ.tier}
+                      </span>
                     </div>
-                    <span
-                      className={`rounded-lg border px-2.5 py-1 font-mono text-xs font-bold ${TIER_STYLES[champ.tier]}`}
-                    >
-                      {champ.tier}
-                    </span>
                   </div>
 
                   <div className="mt-3 flex flex-wrap gap-1.5">

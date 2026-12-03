@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Crosshair, ShieldAlert, Swords, Zap } from 'lucide-react';
-import { ENERGY_SYSTEMS, type EnergyType } from '../data/guideData';
+import { ENERGY_SYSTEMS, FLAGSHIPS, type EnergyType } from '../data/guideData';
 
 const ENERGY_LIST: EnergyType[] = ['Beam', 'Kinetic', 'Ion'];
 
@@ -119,6 +119,62 @@ export function CombatSimulator() {
                 />
               </div>
             </div>
+          </div>
+        </div>
+
+        <div className="mt-14">
+          <div className="mb-6">
+            <span className="font-mono text-xs uppercase tracking-widest text-amber-400">
+              Flagship Directory // Gungnir · Gram · Demerzel
+            </span>
+            <h3 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
+              Flagships &amp; Fleet Synergy Profiles
+            </h3>
+            <p className="mt-1.5 max-w-2xl text-sm text-slate-400">
+              Match your Flagship&apos;s Energy Core, T4/T5 Combat Craft, and assigned Champions to unlock up to{' '}
+              <strong className="text-amber-300">+20% ATK / DEF / INT</strong> synergy bonuses.
+            </p>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-3">
+            {FLAGSHIPS.map((ship) => {
+              const style = ENERGY_SYSTEMS[ship.energyType];
+              return (
+                <article key={ship.id} className={`glass-panel overflow-hidden rounded-2xl border ${style.borderClass}`}>
+                  <img
+                    src={ship.image}
+                    alt={`${ship.name} ${ship.energyType} Flagship`}
+                    className="h-44 w-full object-cover"
+                    loading="lazy"
+                  />
+                  <div className="p-5">
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="font-display text-xl font-bold text-white">{ship.name}</h4>
+                      <span className={`rounded-md border px-2.5 py-0.5 text-xs font-semibold ${style.badgeClass}`}>
+                        {ship.energyType} Flagship
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-xs font-medium text-amber-300/90">{ship.classTitle}</p>
+                    <p className="mt-3 text-xs leading-relaxed text-slate-300">{ship.strengths}</p>
+                    <div className="mt-3 rounded-xl border border-slate-800 bg-slate-900/70 p-3 text-xs text-slate-300">
+                      <strong className="block text-amber-300">Synergy Bonus:</strong>
+                      {ship.synergyBonus}
+                    </div>
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {ship.recommendedCrew.map((crew) => (
+                        <span
+                          key={crew}
+                          className="rounded-md border border-slate-700 bg-slate-800/70 px-2 py-0.5 text-[11px] text-slate-200"
+                        >
+                          {crew}
+                        </span>
+                      ))}
+                    </div>
+                    <p className="mt-3 text-xs leading-relaxed text-slate-400">{ship.tactics}</p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>

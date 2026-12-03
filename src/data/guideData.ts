@@ -25,6 +25,7 @@ export interface EnergySystem {
 export interface Champion {
   id: string;
   name: string;
+  image: string;
   tier: TierRank;
   rarity: 'Legendary' | 'Epic';
   energyTypes: EnergyType[];
@@ -33,6 +34,26 @@ export interface Champion {
   spaceCombat: string;
   groundCombat: string;
   verdict: string;
+}
+
+export interface FlagshipProfile {
+  id: string;
+  name: string;
+  energyType: EnergyType;
+  image: string;
+  classTitle: string;
+  strengths: string;
+  synergyBonus: string;
+  recommendedCrew: string[];
+  tactics: string;
+}
+
+export interface DayEventGuide {
+  day: string;
+  focus: string;
+  scoreMetrics: string;
+  actions: string[];
+  proTrick: string;
 }
 
 export interface CabinModule {
@@ -53,6 +74,7 @@ export interface GiftCode {
 export interface GameEventGuide {
   id: string;
   name: string;
+  scope: 'Solo' | 'Guild';
   category: 'Guild War' | 'PvE Co-op' | 'Solo / Leaderboard' | 'Seasonal';
   cadence: string;
   summary: string;
@@ -200,6 +222,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'evan-rogers',
     name: 'Evan Rogers',
+    image: '/images/official/hero-1.png',
     tier: 'SSS',
     rarity: 'Legendary',
     energyTypes: ['Beam'],
@@ -214,6 +237,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'zora-domini',
     name: 'Zora Domini',
+    image: '/images/official/hero-2.png',
     tier: 'SSS',
     rarity: 'Legendary',
     energyTypes: ['Kinetic'],
@@ -228,6 +252,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'ajita',
     name: 'Ajita',
+    image: '/images/official/hero-3.png',
     tier: 'SSS',
     rarity: 'Legendary',
     energyTypes: ['Ion'],
@@ -242,6 +267,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'lily',
     name: 'Lily',
+    image: '/images/official/hero-4.png',
     tier: 'SSS',
     rarity: 'Legendary',
     energyTypes: ['Ion', 'Beam'],
@@ -256,6 +282,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'aliya',
     name: 'Aliya',
+    image: '/images/official/hero-5.png',
     tier: 'S',
     rarity: 'Legendary',
     energyTypes: ['Beam', 'Kinetic'],
@@ -270,6 +297,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'jodie-beart',
     name: 'Jodie Béart',
+    image: '/images/official/hero-6.png',
     tier: 'S',
     rarity: 'Legendary',
     energyTypes: ['Ion'],
@@ -284,6 +312,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'doug-rockwell',
     name: 'Doug Rockwell',
+    image: '/images/official/hero-7.png',
     tier: 'S',
     rarity: 'Legendary',
     energyTypes: ['Beam', 'Kinetic'],
@@ -298,6 +327,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'eva-von-trier',
     name: 'Eva von Trier',
+    image: '/images/official/hero-8.png',
     tier: 'S',
     rarity: 'Legendary',
     energyTypes: ['Kinetic', 'Beam'],
@@ -312,6 +342,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'cocoon',
     name: 'Cocoon',
+    image: '/images/official/hero-9.png',
     tier: 'A',
     rarity: 'Epic',
     energyTypes: ['Ion', 'Beam'],
@@ -326,6 +357,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'lucius-pullo',
     name: 'Lucius Pullo',
+    image: '/images/official/hero-profile-4.png',
     tier: 'A',
     rarity: 'Epic',
     energyTypes: ['Beam', 'Kinetic'],
@@ -340,6 +372,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'kama-moai',
     name: 'Kama Moai',
+    image: '/images/official/hero-profile-5.png',
     tier: 'A',
     rarity: 'Epic',
     energyTypes: ['Kinetic'],
@@ -354,6 +387,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'klara',
     name: 'Klara',
+    image: '/images/official/hero-profile-6.png',
     tier: 'B',
     rarity: 'Epic',
     energyTypes: ['Beam', 'Kinetic'],
@@ -368,6 +402,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'phade',
     name: 'Phade',
+    image: '/images/official/hero-profile-7.png',
     tier: 'B',
     rarity: 'Epic',
     energyTypes: ['Beam'],
@@ -382,6 +417,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'lani-verita',
     name: 'Lani Verita',
+    image: '/images/official/hero-profile-8.png',
     tier: 'B',
     rarity: 'Epic',
     energyTypes: ['Ion', 'Kinetic'],
@@ -396,6 +432,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'riian-dessos',
     name: 'Riian Dessos',
+    image: '/images/official/hero-profile-9.png',
     tier: 'B',
     rarity: 'Epic',
     energyTypes: ['Ion'],
@@ -406,6 +443,95 @@ export const CHAMPIONS: Champion[] = [
     groundCombat:
       'Outscaled quickly by Ajita, Lily, and Jodie Béart.',
     verdict: 'Replace as soon as you pull A-tier or higher Ion champions.',
+  },
+];
+
+export const FLAGSHIPS: FlagshipProfile[] = [
+  {
+    id: 'gungnir',
+    name: 'Gungnir',
+    energyType: 'Beam',
+    image: '/images/flagships/gungnir.jpg',
+    classTitle: 'Precision Beam Dreadnought',
+    strengths: 'Sustained high-intensity laser damage, armor-piercing precision, and +5% counter bonus vs Kinetic.',
+    synergyBonus: 'Up to +20% ATK / DEF / INT when paired with Beam Combat Craft (T4/T5) and Beam Champions.',
+    recommendedCrew: ['Evan Rogers (SSS)', 'Aliya (S)', 'Lily (SSS)'],
+    tactics:
+      'Anchor with Aliya for Beam Sync (+10% team beam damage) and healing while Evan Rogers ramps his High-Energy Lasers in prolonged boss & PvP fights.',
+  },
+  {
+    id: 'gram',
+    name: 'Gram',
+    energyType: 'Kinetic',
+    image: '/images/flagships/gram.jpg',
+    classTitle: 'Heavy Kinetic & Missile Warship',
+    strengths: 'Massive projectile impact, thermal swarmer AoE burst, and +5% counter bonus vs Ion.',
+    synergyBonus: 'Up to +20% ATK / DEF / INT when paired with Kinetic Combat Craft (T4/T5) and Kinetic Champions.',
+    recommendedCrew: ['Zora Domini (SSS)', 'Eva von Trier (S)', 'Doug Rockwell (S)'],
+    tactics:
+      'Designed to delete clustered enemy fleets and Ion disruptors rapidly using Zora Domini’s Unyielding Decree missile salvos.',
+  },
+  {
+    id: 'demerzel',
+    name: 'Demerzel',
+    energyType: 'Ion',
+    image: '/images/flagships/demerzel.jpg',
+    classTitle: 'Ionic Particle Disruptor Flagship',
+    strengths: 'Charged particle disruption, enemy debuffs/control, and +5% counter bonus vs Beam.',
+    synergyBonus: 'Up to +20% ATK / DEF / INT when paired with Ion Combat Craft (T4/T5) and Ion Champions.',
+    recommendedCrew: ['Ajita (SSS)', 'Lily (SSS)', 'Jodie Béart (S)'],
+    tactics:
+      'Hard-counters Beam-heavy server metas by disrupting enemy flagship systems and starving their sustained laser output.',
+  },
+];
+
+export const DAY_BY_DAY_EVENTS: DayEventGuide[] = [
+  {
+    day: 'Day 1',
+    focus: 'Base Building, Energy Core & Early Tech',
+    scoreMetrics: 'Mothership Construction Power & Technology Research',
+    actions: [
+      'Rush your Energy Core and essential life-support rooms (Food, Water, Oxygen, Crew Cabins).',
+      'Dump construction-specific speed-ups on high-power structural upgrades that count toward Day 1 milestones.',
+      'Keep universal speed-ups and unopened blueprint/milestone chests hoarded in your inventory.',
+    ],
+    proTrick: 'Never claim stockpiled daily/commission rewards early—save them for Day 2–4 power spikes.',
+  },
+  {
+    day: 'Day 2',
+    focus: 'Champions & Ground Combat Power',
+    scoreMetrics: 'Champion Recruitment, Fragment Conversions & Level-Ups',
+    actions: [
+      'Convert all saved Champion Fragments, Training Manuals, and Food to level up your core 3-hero squad.',
+      'Push ground modes like Kaboom Robots and the Prime Radiant gauntlet with your newly boosted squad.',
+      'Avoid spreading upgrade materials thin across unused B-tier heroes.',
+    ],
+    proTrick:
+      'Commission Stacking Trick: Complete daily tasks/commissions before the event and leave them unclaimed—claim the entire backlog on Day 2 to surge up the Top 100 leaderboard.',
+  },
+  {
+    day: 'Day 3',
+    focus: 'Crew Recruitment & Nexus Expansion',
+    scoreMetrics: 'Deep Space Beacons, Nexus Upgrades & Tech Speed-Ups',
+    actions: [
+      'Spend saved Deep Space Beacons to pull high-tier crew members (e.g., Holly Nico, Boca Lopa, Murphy Riley).',
+      'Upgrade Mothership Nexus structures using Echo Modules and push breakthroughs with Echoes of Deep Space.',
+      'Deploy accumulated Technology Speed-ups if research points are scored on Day 3.',
+    ],
+    proTrick:
+      'Do not confuse Echo Modules with Computational Components—preserve components needed for Day 4 flagship pushes.',
+  },
+  {
+    day: 'Day 4+',
+    focus: 'Flagships, Prismatic Cores & Final PvP Push',
+    scoreMetrics: 'Flagship Leveling, Component Upgrades & PvP/Fleet Action',
+    actions: [
+      'Cash in remaining stacked commissions and resources to level up your primary Flagship (Gungnir, Gram, or Demerzel).',
+      'Empower flagship components with saved Prismatic Cores for massive late-event combat power.',
+      'Prepare fleets for late-event PvP skirmishes, Port Raids, and final leaderboard defense.',
+    ],
+    proTrick:
+      'Save a small reserve of Prismatic Cores and speed-ups for the final 30 minutes before reset to snipe Top 100 placements.',
   },
 ];
 
@@ -503,6 +629,7 @@ export const GAME_EVENTS: GameEventGuide[] = [
   {
     id: 'port-raid',
     name: 'Port Raid / Port Occupation',
+    scope: 'Guild',
     category: 'Guild War',
     cadence: 'Scheduled Guild War',
     summary:
@@ -514,10 +641,25 @@ export const GAME_EVENTS: GameEventGuide[] = [
     ],
   },
   {
+    id: 'shadowfront',
+    name: 'Shadowfront (20-Player Guild PvP)',
+    scope: 'Guild',
+    category: 'Guild War',
+    cadence: 'Scheduled Guild PvP',
+    summary:
+      'A strategic 20-player guild squad event focused entirely on map control and capturing Vaults rather than raw kill counts: "Kills win fights, but Vaults win Shadowfront."',
+    tactics: [
+      'Lesser Vaults generate steady Battle Points per second plus a chunk bonus if held when the "Brief Awakening" phase ends.',
+      'Central Vaults offer higher points but often turn into meat-grinders—avoid over-committing your entire guild to the center while losing the outer map.',
+      'Lower-power and F2P members play crucial roles by capturing uncontested Lesser Vaults and screening reinforcements.',
+    ],
+  },
+  {
     id: 'trade-route-defense',
     name: 'Trade Route Defense',
+    scope: 'Guild',
     category: 'PvE Co-op',
-    cadence: 'Rotating Guild PvE',
+    cadence: 'Every ~5 Days',
     summary:
       'A 3-phase convoy escort event where your guild defends a massive dreadnought against escalating waves for rare blueprints (e.g., Blueprint – Opportunity).',
     tactics: [
@@ -528,36 +670,65 @@ export const GAME_EVENTS: GameEventGuide[] = [
     ],
   },
   {
-    id: 'battle-trials',
-    name: 'Battle Trials & Arena',
-    category: 'Solo / Leaderboard',
-    cadence: 'Daily / Weekly',
+    id: 'guild-mobilization',
+    name: 'Guild Mobilization',
+    scope: 'Guild',
+    category: 'PvE Co-op',
+    cadence: 'Periodic Guild Milestone',
     summary:
-      'Solo prowess-based combat trials testing your individual fleet composition, counter-picking, and flagship-champion synergy.',
+      'Cooperative milestone event where guild members complete shared tasks to unlock high-tier pooled rewards, including rare Champion shards (such as Lily shards).',
     tactics: [
-      'Always scout the enemy energy type before locking your lineup to secure the +5% counter damage bonus (Beam > Kinetic > Ion > Beam).',
-      'Pure synergy outperforms raw power score—keep Champions matched to your Flagship style.',
+      'Coordinate task selection with GOTG officers so every member hits high-value point thresholds without wasting rare speed-ups.',
+      'Active participation from all 129/129 members unlocks the top guild reward tiers.',
     ],
   },
   {
-    id: 'calamity-shadowfront',
-    name: 'Calamity, Shadowfront & Operation Blackout',
-    category: 'PvE Co-op',
-    cadence: 'Periodic Rotating Events',
+    id: 'top-100-traders',
+    name: 'Top 100 Galactic Traders (Multi-Day)',
+    scope: 'Solo',
+    category: 'Solo / Leaderboard',
+    cadence: 'Multi-Day Ranking Event (Day 1–4+)',
     summary:
-      'Coordinated guild PvE and vault-control challenges alongside Top 100 Galactic Traders (tracking construction, research, and champion breakthroughs).',
+      'High-stakes individual server leaderboard rewarding specific progression metrics each day (Construction → Champions → Crew/Nexus → Flagships).',
     tactics: [
-      'Hoard universal speed-ups, research boosts, and prismatic cores specifically for Top 100 Galactic Traders & Guild Mobilization milestones.',
-      'Coordinate Calamity boss rallies in guild chat so every member claims participation rewards.',
+      'Follow the Day 1–4+ Playbook strictly: never open milestone/blueprint chests or spend universal speed-ups on the wrong day.',
+      'Use the Commission Stacking trick before Day 2 and Day 4 to surge past rivals.',
+    ],
+  },
+  {
+    id: 'calamity-event',
+    name: 'Calamity Event (2-Day Sprint)',
+    scope: 'Solo',
+    category: 'Solo / Leaderboard',
+    cadence: '2-Day Sprint (Spawns every 3h)',
+    summary:
+      'Fast-paced PvE boss sprint where Calamities spawn every 3 hours. Defeat 5 per day to maximize solo milestones like Cocoon Crystals and Blueprints.',
+    tactics: [
+      'Coordinate strike teams across time zones in guild chat so members never miss 3-hour spawn windows.',
+      'Counter the Calamity boss energy type (Beam > Kinetic > Ion) for faster clears and lower repair costs.',
+    ],
+  },
+  {
+    id: 'battle-trials',
+    name: 'Battle Trials & Arms Race',
+    scope: 'Solo',
+    category: 'Solo / Leaderboard',
+    cadence: 'Daily / Weekly',
+    summary:
+      'Solo prowess-based combat trials and timed power-efficiency sprints testing your fleet composition, counter-picking, and flagship-champion synergy.',
+    tactics: [
+      'Always scout the enemy energy type before locking your lineup to secure the +5% counter damage bonus (Beam > Kinetic > Ion > Beam).',
+      'Pure synergy outperforms raw power score—keep Champions matched to your Flagship style (Gungnir, Gram, or Demerzel).',
     ],
   },
   {
     id: 'seasonal-arcs',
     name: 'Astral Alignment, Reignite the Stars & Port Parade Race',
+    scope: 'Solo',
     category: 'Seasonal',
     cadence: 'Seasonal / Milestone Arcs',
     summary:
-      'Major celebration and catch-up arcs (including Reunion Among the Stars for returners) offering energy cores, blueprints, and limited cosmetics.',
+      'Major celebration and catch-up arcs (including Reunion Among the Stars for returners) offering Stellar Shop currencies, energy cores, and exclusive cosmetics.',
     tactics: [
       'Complete daily celebration missions first to unlock milestone chests without spending premium credits.',
       'Watch official Foundation: Galactic Frontier channels during these arcs for time-limited gift codes.',
