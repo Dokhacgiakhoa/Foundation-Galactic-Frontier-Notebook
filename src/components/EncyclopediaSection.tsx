@@ -200,14 +200,15 @@ export function EncyclopediaSection() {
               </div>
               <div className="mb-4 flex items-center gap-2 text-emerald-400">
                 <Rocket className="h-5 w-5" />
-                <h2 className="font-display text-2xl font-bold text-white">Combat Craft Tiers (T1 → T5)</h2>
+                <h2 className="font-display text-2xl font-bold text-white">Combat Craft Tiers (T1 → T6)</h2>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs sm:text-sm">
                   <thead>
                     <tr className="border-b border-zinc-800 text-zinc-300">
                       <th className="py-3 pr-4 font-mono">Tier</th>
-                      <th className="py-3 pr-4">Role</th>
+                      <th className="py-3 pr-4 font-mono text-emerald-400">Power</th>
+                      <th className="py-3 pr-4 font-mono text-emerald-400">Unlock</th>
                       <th className="py-3 pr-4 text-cyan-400">Beam (Blue)</th>
                       <th className="py-3 pr-4 text-amber-400">Kinetic (Yellow)</th>
                       <th className="py-3 text-purple-400">Ion (Purple)</th>
@@ -217,7 +218,8 @@ export function EncyclopediaSection() {
                     {SHIP_TIERS.map((row) => (
                       <tr key={row.tier}>
                         <td className="py-3 pr-4 font-mono font-bold text-emerald-400">{row.tier}</td>
-                        <td className="py-3 pr-4 text-white">{row.role}</td>
+                        <td className="py-3 pr-4 font-mono font-bold text-emerald-400">{row.power}</td>
+                        <td className="py-3 pr-4 text-white">{row.unlockReq}</td>
                         <td className="py-3 pr-4 font-semibold text-cyan-300">{row.beam}</td>
                         <td className="py-3 pr-4 font-semibold text-amber-300">{row.kinetic}</td>
                         <td className="py-3 font-semibold text-purple-300">{row.ion}</td>

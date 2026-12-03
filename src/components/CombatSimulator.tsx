@@ -1,12 +1,22 @@
 import { useState } from 'react';
 import { Crosshair, ShieldAlert, Swords, Table2, Zap } from 'lucide-react';
-import { ENERGY_SYSTEMS, FLAGSHIPS, SHIP_COMPONENTS, SHIP_TIERS, type EnergyType } from '../data/guideData';
+import {
+  COMBAT_CRAFT_ROSTER,
+  ENERGY_SYSTEMS,
+  FLAGSHIPS,
+  SHIP_COMPONENTS,
+  SHIP_TIERS,
+  type EnergyType,
+} from '../data/guideData';
 
 const ENERGY_LIST: EnergyType[] = ['Beam', 'Kinetic', 'Ion'];
 
 export function CombatSimulator() {
   const [selected, setSelected] = useState<EnergyType>('Beam');
+  const [craftFilter, setCraftFilter] = useState<'All' | EnergyType>('All');
   const active = ENERGY_SYSTEMS[selected];
+  const visibleCraft =
+    craftFilter === 'All' ? COMBAT_CRAFT_ROSTER : COMBAT_CRAFT_ROSTER.filter((c) => c.faction === craftFilter);
 
   return (
     <section id="combat" className="py-14 sm:py-20">
@@ -218,26 +228,83 @@ export function CombatSimulator() {
           </div>
         </div>
 
-        {/* Combat Craft Tier Table (T1 to T5) */}
+        {/* Combat Craft Tier Table (T1 to T6) & Visual Roster */}
         <div className="glass-panel mt-14 overflow-hidden rounded-2xl p-6">
-          <div className="mb-4 flex items-center gap-2 text-emerald-400">
-            <Table2 className="h-5 w-5" />
-            <h2 className="font-display text-2xl font-bold text-white">
-              Combat Craft Tier Table (T1 → T5) &amp; Stat Scaling
-            </h2>
+          <div className="mb-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-2 text-emerald-400">
+              <Table2 className="h-5 w-5" />
+              <h2 className="font-display text-2xl font-bold text-white">
+                Combat Craft Tier Table (T1 → T6) &amp; Visual Roster
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {(['All', 'Beam', 'Kinetic', 'Ion'] as const).map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  onClick={() => setCraftFilter(f)}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                    craftFilter === f
+                      ? f === 'Beam'
+                        ? 'bg-cyan-400 text-zinc-950'
+                        : f === 'Kinetic'
+                          ? 'bg-amber-400 text-zinc-950'
+                          : f === 'Ion'
+                            ? 'bg-purple-500 text-white'
+                            : 'bg-emerald-500 text-zinc-950'
+                      : 'border border-zinc-700 bg-zinc-900 text-white hover:border-zinc-500'
+                  }`}
+                >
+                  {f}
+                </button>
+              ))}
+            </div>
           </div>
-          <p className="mb-4 text-xs text-white sm:text-sm">
-            Craft stats (<strong>HP, ATK, Speed, Load</strong>) scale exponentially per tier and multiply with{' '}
+
+          <p className="mb-5 text-xs text-white sm:text-sm">
+            Power scales from <strong className="text-emerald-400">2,000</strong> (T1) to{' '}
+            <strong className="text-emerald-400">80,000</strong> (T6, Shipyard Lv{' '}
+            <strong className="text-emerald-400">30</strong>) and multiplies with{' '}
             <strong className="text-emerald-400">+20%</strong> (3-hero) /{' '}
-            <strong className="text-emerald-400">+10%</strong> (2-hero) Champion synergy and{' '}
-            <strong className="text-emerald-400">+5%</strong> energy counter advantage.
+            <strong className="text-emerald-400">+10%</strong> (2-hero) synergy.
           </p>
+
+          <div className="mb-8 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+            {visibleCraft.map((craft) => {
+              const style = ENERGY_SYSTEMS[craft.faction];
+              return (
+                <div
+                  key={`${craft.faction}-${craft.tier}`}
+                  className={`overflow-hidden rounded-xl border bg-zinc-900/90 ${style.borderClass}`}
+                >
+                  <img
+                    src={craft.image}
+                    alt={`${craft.name} (${craft.faction} ${craft.tier})`}
+                    className="aspect-[18/11] w-full object-cover"
+                    loading="lazy"
+                  />
+                  <div className="p-3">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="font-mono text-xs font-bold text-emerald-400">{craft.tier}</span>
+                      <span className={`text-[11px] font-bold ${style.colorClass}`}>{craft.faction}</span>
+                    </div>
+                    <h3 className="mt-0.5 truncate font-display text-sm font-bold text-white">{craft.name}</h3>
+                    <p className="mt-1 font-mono text-xs font-bold text-emerald-400">{craft.power} Power</p>
+                    <p className="mt-0.5 text-[10px] text-zinc-300">{craft.unlockReq}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead>
                 <tr className="border-b border-zinc-800 text-zinc-300">
                   <th className="py-3 pr-4 font-mono">Tier</th>
-                  <th className="py-3 pr-4">Role &amp; Usage</th>
+                  <th className="py-3 pr-4 font-mono text-emerald-400">Power</th>
+                  <th className="py-3 pr-4 font-mono text-emerald-400">Unlock</th>
                   <th className="py-3 pr-4 text-cyan-400">Beam (Blue)</th>
                   <th className="py-3 pr-4 text-amber-400">Kinetic (Yellow)</th>
                   <th className="py-3 text-purple-400">Ion (Purple)</th>
@@ -247,7 +314,8 @@ export function CombatSimulator() {
                 {SHIP_TIERS.map((row) => (
                   <tr key={row.tier}>
                     <td className="py-3 pr-4 font-mono font-bold text-emerald-400">{row.tier}</td>
-                    <td className="py-3 pr-4 text-white">{row.role}</td>
+                    <td className="py-3 pr-4 font-mono font-bold text-emerald-400">{row.power}</td>
+                    <td className="py-3 pr-4 text-white">{row.unlockReq}</td>
                     <td className="py-3 pr-4 font-semibold text-cyan-300">{row.beam}</td>
                     <td className="py-3 pr-4 font-semibold text-amber-300">{row.kinetic}</td>
                     <td className="py-3 font-semibold text-purple-300">{row.ion}</td>

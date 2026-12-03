@@ -86,10 +86,21 @@ export interface GiftCode {
 
 export interface ShipTierRow {
   tier: string;
+  power: string;
+  unlockReq: string;
   role: string;
   beam: string;
   kinetic: string;
   ion: string;
+}
+
+export interface CombatCraftCard {
+  tier: string;
+  faction: EnergyType;
+  name: string;
+  power: string;
+  unlockReq: string;
+  image: string;
 }
 
 export interface ResearchTreeGuide {
@@ -272,11 +283,33 @@ export const RESEARCH_TREES: ResearchTreeGuide[] = [
 ];
 
 export const SHIP_TIERS: ShipTierRow[] = [
-  { tier: 'T1', role: 'Base Introductory Fighters', beam: 'Spindle K93', kinetic: 'Maia', ion: 'Double-Edged Sword' },
-  { tier: 'T2', role: 'Early-Game Progression Craft', beam: 'Gazer G21', kinetic: 'Beggar', ion: 'Garrison' },
-  { tier: 'T3', role: 'Mid-Tier Specialized Craft', beam: 'Solar Flare T32', kinetic: 'Flagellant 56', ion: 'Raven' },
-  { tier: 'T4', role: 'Advanced Mid-Game Starfighters', beam: 'Sun Spot Zu', kinetic: 'Army Ant GI', ion: 'NYX 96' },
-  { tier: 'T5', role: 'Endgame Heavy Combat Craft', beam: 'Scarab', kinetic: 'Misfortune', ion: 'T5 Ionic Variant' },
+  { tier: 'T1', power: '2,000', unlockReq: 'Shipyard Lv 1', role: 'Base Introductory Fighters', beam: 'Spindle K93', kinetic: 'Maia', ion: 'Double-edged Sword' },
+  { tier: 'T2', power: '5,000', unlockReq: 'Early Shipyard', role: 'Early-Game Progression Craft', beam: 'Gazer G21', kinetic: 'Beggar', ion: 'Garrison' },
+  { tier: 'T3', power: '10,000', unlockReq: 'Mid Shipyard', role: 'Mid-Tier Specialized Craft', beam: 'Solar Flare T32', kinetic: 'Flagellant 56', ion: 'Raven' },
+  { tier: 'T4', power: '20,000', unlockReq: 'Shipyard Lv 20', role: 'Advanced Mid-Game Starfighters', beam: 'Sunspot ZU', kinetic: 'Army Ant GI', ion: 'Nyx 96' },
+  { tier: 'T5', power: '50,000', unlockReq: 'Shipyard Lv 25', role: 'Heavy Endgame Combat Craft', beam: 'Scarab', kinetic: 'Misfortune', ion: 'Erebus 67' },
+  { tier: 'T6', power: '80,000', unlockReq: 'Shipyard Lv 30', role: 'Apex Endgame Combat Craft', beam: 'Star Fountain', kinetic: 'Fortune', ion: 'Judgment' },
+];
+
+export const COMBAT_CRAFT_ROSTER: CombatCraftCard[] = [
+  { tier: 'T1', faction: 'Beam', name: 'Spindle K93', power: '2,000', unlockReq: 'Beam Shipyard Lv 1', image: '/images/ships/beam-t1.jpg' },
+  { tier: 'T2', faction: 'Beam', name: 'Gazer G21', power: '5,000', unlockReq: 'Beam Shipyard', image: '/images/ships/beam-t2.jpg' },
+  { tier: 'T3', faction: 'Beam', name: 'Solar Flare T32', power: '10,000', unlockReq: 'Beam Shipyard', image: '/images/ships/beam-t3.jpg' },
+  { tier: 'T4', faction: 'Beam', name: 'Sunspot ZU', power: '20,000', unlockReq: 'Beam Shipyard Lv 20', image: '/images/ships/beam-t4.jpg' },
+  { tier: 'T5', faction: 'Beam', name: 'Scarab', power: '50,000', unlockReq: 'Beam Shipyard Lv 25', image: '/images/ships/beam-t5.jpg' },
+  { tier: 'T6', faction: 'Beam', name: 'Star Fountain', power: '80,000', unlockReq: 'Beam Shipyard Lv 30', image: '/images/ships/beam-t6.jpg' },
+  { tier: 'T1', faction: 'Kinetic', name: 'Maia', power: '2,000', unlockReq: 'Kinetic Shipyard Lv 1', image: '/images/ships/kinetic-t1.jpg' },
+  { tier: 'T2', faction: 'Kinetic', name: 'Beggar', power: '5,000', unlockReq: 'Kinetic Shipyard', image: '/images/ships/kinetic-t2.jpg' },
+  { tier: 'T3', faction: 'Kinetic', name: 'Flagellant 56', power: '10,000', unlockReq: 'Kinetic Shipyard', image: '/images/ships/kinetic-t3.jpg' },
+  { tier: 'T4', faction: 'Kinetic', name: 'Army Ant GI', power: '20,000', unlockReq: 'Kinetic Shipyard Lv 20', image: '/images/ships/kinetic-t4.jpg' },
+  { tier: 'T5', faction: 'Kinetic', name: 'Misfortune', power: '50,000', unlockReq: 'Kinetic Shipyard Lv 25', image: '/images/ships/kinetic-t5.jpg' },
+  { tier: 'T6', faction: 'Kinetic', name: 'Fortune', power: '80,000', unlockReq: 'Kinetic Shipyard Lv 30', image: '/images/ships/kinetic-t6.jpg' },
+  { tier: 'T1', faction: 'Ion', name: 'Double-edged Sword', power: '2,000', unlockReq: 'Ion Shipyard Lv 1', image: '/images/ships/ion-t1.jpg' },
+  { tier: 'T2', faction: 'Ion', name: 'Garrison', power: '5,000', unlockReq: 'Ion Shipyard', image: '/images/ships/ion-t2.jpg' },
+  { tier: 'T3', faction: 'Ion', name: 'Raven', power: '10,000', unlockReq: 'Ion Shipyard', image: '/images/ships/ion-t3.jpg' },
+  { tier: 'T4', faction: 'Ion', name: 'Nyx 96', power: '20,000', unlockReq: 'Ion Shipyard Lv 20', image: '/images/ships/ion-t4.jpg' },
+  { tier: 'T5', faction: 'Ion', name: 'Erebus 67', power: '50,000', unlockReq: 'Ion Shipyard Lv 25', image: '/images/ships/ion-t5.jpg' },
+  { tier: 'T6', faction: 'Ion', name: 'Judgment', power: '80,000', unlockReq: 'Ion Shipyard Lv 30', image: '/images/ships/ion-t6.jpg' },
 ];
 
 export const CORE_PROGRESSION: CoreMilestone[] = [
