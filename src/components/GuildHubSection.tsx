@@ -82,13 +82,13 @@ export function GuildHubSection() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="glass-panel overflow-hidden rounded-2xl p-2.5 shadow-2xl">
+            <div className="glass-panel mx-auto max-w-sm overflow-hidden rounded-2xl p-2.5 shadow-2xl">
               <img
                 src="/images/gotg-guild-in-game.jpg"
                 alt="[GOTG] GuardiansOfTheGalaxy in-game Commerce Guild overview"
-                className="w-full rounded-xl object-cover"
+                className="aspect-[438/573] w-full rounded-xl object-cover"
               />
-              <div className="px-2 pt-2.5 pb-1 text-center font-mono text-[11px] text-slate-400">
+              <div className="px-2 pt-2.5 pb-1 text-center font-mono text-[11px] text-zinc-300">
                 [GOTG] GuardiansOfTheGalaxy · {GOTG_GUILD.region} · Live Guild Snapshot
               </div>
             </div>
