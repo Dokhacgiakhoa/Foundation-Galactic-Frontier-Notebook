@@ -31,7 +31,7 @@ export function EncyclopediaSection() {
   return (
     <section className="py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+        <div className="mb-8 flex flex-col gap-6">
           <div>
             <div className="mb-2 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-amber-400">
               <BookOpen className="h-4 w-4" />
@@ -40,13 +40,13 @@ export function EncyclopediaSection() {
             <h1 className="font-display text-3xl font-bold text-white sm:text-4xl">
               Shop (F2P/P2W) · Core Lv 1–35 · Research · Ship Tiers · Gacha
             </h1>
-            <p className="mt-2 max-w-2xl text-sm text-slate-400 sm:text-base">
+            <p className="mt-2 max-w-3xl text-sm text-slate-400 sm:text-base">
               Complete reference manual for F2P &amp; P2W shop priorities, Energy Core Level 1–35, Research Lab trees,
               T1–T5 Combat Craft, 3 Energy Factions, Resources, Black Market, Trade &amp; Recruitment Pity.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-1.5 rounded-xl border border-slate-800 bg-slate-900/80 p-1">
+          <div className="flex flex-wrap gap-2 rounded-2xl border border-slate-800 bg-slate-900/80 p-1.5">
             {[
               { id: 'shop', label: 'F2P / P2W Shop' },
               { id: 'core-research', label: 'Core Lv 1–35 & Research' },
@@ -58,8 +58,10 @@ export function EncyclopediaSection() {
                 key={item.id}
                 type="button"
                 onClick={() => setTab(item.id as EncTab)}
-                className={`rounded-lg px-3 py-2 text-xs font-semibold transition ${
-                  tab === item.id ? 'bg-amber-500 text-slate-950' : 'text-slate-300 hover:text-white'
+                className={`rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
+                  tab === item.id
+                    ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20'
+                    : 'text-slate-300 hover:bg-slate-800/70 hover:text-white'
                 }`}
               >
                 {item.label}

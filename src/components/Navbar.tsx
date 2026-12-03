@@ -40,7 +40,7 @@ export function Navbar() {
               className="h-11 w-11 shrink-0 rounded-xl border border-amber-500/40 object-cover shadow-md transition group-hover:scale-105"
             />
             <div className="min-w-0">
-              <span className="block truncate font-display text-sm font-bold leading-tight text-white">
+              <span className="block font-display text-sm font-bold leading-snug text-white">
                 Foundation: Galactic Frontier
               </span>
               <span className="mt-0.5 block truncate text-[11px] font-semibold uppercase tracking-wider text-amber-400">
