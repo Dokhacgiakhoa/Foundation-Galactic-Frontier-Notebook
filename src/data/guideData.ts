@@ -259,6 +259,77 @@ export const GACHA_AND_TRADE = {
   ],
 };
 
+export const GALAXY_AND_ENEMIES = {
+  regions: [
+    {
+      name: 'Border Regions (e.g., Border Region I / III)',
+      tier: 'Starter & Mid-Game Sectors',
+      description:
+        'Outer galactic sectors where new players and developing Commerce Guilds (such as [GOTG] in Border Region I) start. Features lower-level star systems, Neutral Ports, and Level 1 entry Planet Ports.',
+    },
+    {
+      name: 'Core Regions',
+      tier: 'High-Stakes Endgame Sectors',
+      description:
+        'Inner galactic sectors with higher-level star systems, intense Guild-vs-Guild (GvG) territorial warfare, richer resource nodes, and higher-tier Port commissions.',
+    },
+  ],
+  portsAndPlanets: [
+    {
+      title: 'Planet Ports (Lv 1–4+)',
+      details:
+        'Located on planets inside star systems. Can be claimed as your Home Port (grants settle-in buffs, fleet recall point, daily commissions, and guild earnings). Level 1–5 systems often contain Neutral Ports for starting guilds.',
+    },
+    {
+      title: 'Star Ports (Orbital Gateways)',
+      details:
+        'Strategic orbital hubs that CANNOT be set as Home Ports. Garrisoned by guilds to project military power and grant major trade buffs across connected systems.',
+    },
+    {
+      title: 'Conquest & Hopping Rules',
+      details:
+        'To attack a Planet Port, your guild must control a Star Port in the same or an adjacent solar system (Exception: Level 1 Planet Ports can be attacked freely without a Star Port). To attack a Star Port, you must hold at least 1 Planet Port in that system.',
+    },
+    {
+      title: 'Planet Levels & GOTG PvP Policy',
+      details:
+        'Higher-level Planets (Lv 2, 3, 4+) require higher Energy Core levels to set as Home Port and yield superior commissions. Under [GOTG] Guild Rules: PvP is ONLY allowed on Planets Level 4+ (Planets Lv 1–3 are strictly No-PvP).',
+    },
+  ],
+  enemiesAndPve: [
+    {
+      type: 'Space Pirates & Rogue Marauders',
+      combat: 'Space Fleet',
+      notes:
+        'Hostile roaming fleets in solar systems and Trade Route Defense waves. Always counter their Flagship Energy Type (Beam > Kinetic > Ion > Beam) for +5% bonus damage.',
+    },
+    {
+      type: 'Alien Threats, Syndicates & Kaboom Robots',
+      combat: 'Ground Landing (3-Hero)',
+      notes:
+        'Encountered in planetary Landing Missions and Prime Radiant gauntlets. Watch for red circular AoE telegraphs and kite mobs together before bursting.',
+    },
+    {
+      type: 'Bosses, Calamities & Port Commanders',
+      combat: 'Guild / Coordinated',
+      notes:
+        'Includes 3-hour Calamity spawns (aim for 5/day for Cocoon Crystals), Trade Route Defense Phase 3 Boss, and Port Commanders (use ALL Port Raid attacks on Port Commander per [GOTG] orders).',
+    },
+    {
+      type: 'Ascendancy Shrines (e.g., Xarnas Shrines)',
+      combat: 'Daily PvE Rotation',
+      notes:
+        'Mapped across star systems; clear daily rotations for Guild Vouchers and tribute resources (+1 daily Shrine reward with Black Card Membership).',
+    },
+    {
+      type: 'Floating Ruins & Ruin Excavation (Ruin Raiders)',
+      combat: 'Exploration Mini-Dungeon',
+      notes:
+        'Discovered via space exploration; send squads to loot lost tech and rare components (+1 daily Ruin Excavation with Black Card Membership).',
+    },
+  ],
+};
+
 export interface GameEventGuide {
   id: string;
   name: string;

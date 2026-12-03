@@ -4,8 +4,10 @@ import {
   Coins,
   Cpu,
   FlaskConical,
+  Globe2,
   Rocket,
   ShoppingBag,
+  Skull,
   Sparkles,
   Ticket,
 } from 'lucide-react';
@@ -13,6 +15,7 @@ import {
   CORE_PROGRESSION,
   ENERGY_SYSTEMS,
   GACHA_AND_TRADE,
+  GALAXY_AND_ENEMIES,
   RESEARCH_TREES,
   RESOURCES_AND_MARKET,
   SHIP_TIERS,
@@ -20,7 +23,7 @@ import {
   type EnergyType,
 } from '../data/guideData';
 
-type EncTab = 'shop' | 'core-research' | 'ships-factions' | 'resources-gacha';
+type EncTab = 'shop' | 'core-research' | 'ships-factions' | 'resources-gacha' | 'galaxy-enemies';
 
 export function EncyclopediaSection() {
   const [tab, setTab] = useState<EncTab>('shop');
@@ -49,6 +52,7 @@ export function EncyclopediaSection() {
               { id: 'core-research', label: 'Core Lv 1–35 & Research' },
               { id: 'ships-factions', label: 'Ship Tiers & 3 Factions' },
               { id: 'resources-gacha', label: 'Resources, Trade & Gacha' },
+              { id: 'galaxy-enemies', label: 'Galaxy, Ports & Enemies' },
             ].map((item) => (
               <button
                 key={item.id}
@@ -271,6 +275,63 @@ export function EncyclopediaSection() {
                     <p className="mt-1 text-[11px] text-slate-400">
                       <strong>Source:</strong> {res.source}
                     </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {tab === 'galaxy-enemies' && (
+          <div className="space-y-8">
+            <div className="grid gap-6 md:grid-cols-2">
+              {GALAXY_AND_ENEMIES.regions.map((region) => (
+                <div key={region.name} className="glass-panel rounded-2xl p-6">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-amber-400">
+                      <Globe2 className="h-5 w-5" />
+                      <h2 className="font-display text-lg font-bold text-white">{region.name}</h2>
+                    </div>
+                    <span className="rounded bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-300">
+                      {region.tier}
+                    </span>
+                  </div>
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-300">{region.description}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="glass-panel rounded-2xl p-6">
+              <h2 className="mb-4 font-display text-xl font-bold text-white">
+                Solar Systems, Planets &amp; Port Conquest Rules
+              </h2>
+              <div className="grid gap-4 md:grid-cols-2">
+                {GALAXY_AND_ENEMIES.portsAndPlanets.map((item) => (
+                  <div key={item.title} className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+                    <h3 className="font-display text-sm font-bold text-sky-300">{item.title}</h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-300">{item.details}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="glass-panel rounded-2xl p-6">
+              <div className="mb-4 flex items-center gap-2 text-rose-400">
+                <Skull className="h-5 w-5" />
+                <h2 className="font-display text-xl font-bold text-white">
+                  Enemies, Bosses, Shrines &amp; Ruin Excavations
+                </h2>
+              </div>
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {GALAXY_AND_ENEMIES.enemiesAndPve.map((enemy) => (
+                  <div key={enemy.type} className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+                    <div className="flex items-start justify-between gap-2">
+                      <h3 className="font-display text-sm font-bold text-white">{enemy.type}</h3>
+                      <span className="shrink-0 rounded bg-rose-500/15 px-2 py-0.5 text-[10px] font-semibold text-rose-300">
+                        {enemy.combat}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-xs leading-relaxed text-slate-300">{enemy.notes}</p>
                   </div>
                 ))}
               </div>
