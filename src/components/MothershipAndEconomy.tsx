@@ -56,6 +56,33 @@ export function MothershipAndEconomy() {
           </div>
         </div>
 
+        <div className="mb-8 grid gap-4 md:grid-cols-3">
+          <div className="glass-panel overflow-hidden rounded-2xl p-2">
+            <img
+              src="/images/official/feature-1.jpg"
+              alt="Mothership Simulation & Cabins"
+              className="h-40 w-full rounded-xl object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div className="glass-panel overflow-hidden rounded-2xl p-2">
+            <img
+              src="/images/official/feature-2.jpg"
+              alt="3-Hero Landing Shooter Combat"
+              className="h-40 w-full rounded-xl object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div className="glass-panel overflow-hidden rounded-2xl p-2">
+            <img
+              src="/images/official/feature-3.jpg"
+              alt="Fleet Strategy & Galaxy Wars"
+              className="h-40 w-full rounded-xl object-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
         {tab === 'mothership' && (
           <div className="grid gap-6 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-8">

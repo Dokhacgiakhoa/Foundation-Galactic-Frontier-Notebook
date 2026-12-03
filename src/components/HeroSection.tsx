@@ -5,16 +5,21 @@ export function HeroSection() {
   return (
     <section id="top" className="relative overflow-hidden border-b border-slate-800/70 pt-14 pb-16 sm:pt-20 sm:pb-24">
       <div
-        className="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat opacity-35"
-        style={{ backgroundImage: "url('/images/hero-bg.jpg')" }}
+        className="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat opacity-40"
+        style={{ backgroundImage: "url('/images/official/wallpaper-1.jpg')" }}
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#060913]/70 via-[#060913]/55 to-[#060913]" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#060913]/75 via-[#060913]/60 to-[#060913]" />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-amber-300">
+            <img
+              src="/images/official/logo.png"
+              alt="Foundation: Galactic Frontier Official Logo"
+              className="mb-5 h-14 w-auto object-contain sm:h-16"
+            />
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-amber-300">
               <Sparkles className="h-3.5 w-3.5" />
-              Encyclopedia Galactica · Complete English Guide
+              Encyclopedia Galactica · [GOTG] Complete English Guide
             </div>
 
             <h1 className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
@@ -49,7 +54,14 @@ export function HeroSection() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="glass-panel rounded-2xl p-6 shadow-2xl">
+            <div className="glass-panel overflow-hidden rounded-2xl p-6 shadow-2xl">
+              <div className="mb-4 overflow-hidden rounded-xl border border-slate-800">
+                <img
+                  src="/images/official/og-preview.png"
+                  alt="Foundation: Galactic Frontier Key Art"
+                  className="h-40 w-full object-cover"
+                />
+              </div>
               <div className="mb-4 flex items-center justify-between border-b border-slate-800 pb-3">
                 <span className="font-mono text-xs uppercase tracking-widest text-amber-400">
                   Dossier // Prime Radiant

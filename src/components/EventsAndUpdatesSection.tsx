@@ -81,6 +81,15 @@ export function EventsAndUpdatesSection() {
           </div>
 
           <div className="space-y-4 lg:col-span-4">
+            <div className="glass-panel overflow-hidden rounded-2xl p-2">
+              <img
+                src="/images/official/banner-reunite.webp"
+                alt="Reunion Among the Stars Official Event Banner"
+                className="w-full rounded-xl object-cover"
+                loading="lazy"
+              />
+            </div>
+
             <div className="glass-panel rounded-2xl p-5">
               <div className="mb-4 flex items-center gap-2 border-b border-slate-800 pb-3">
                 <Newspaper className="h-4 w-4 text-sky-400" />

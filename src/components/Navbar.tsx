@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Compass, Menu, X, Rocket } from 'lucide-react';
+import { Menu, X, Rocket } from 'lucide-react';
 
 const NAV_ITEMS = [
   { label: 'GOTG Guild', href: '#guild' },
@@ -18,15 +18,17 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-[#060913]/85 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <a href="#top" className="flex items-center gap-3 group">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-400 transition group-hover:bg-amber-500/20">
-            <Compass className="h-5 w-5" />
-          </div>
+          <img
+            src="/images/official/game-icon.png"
+            alt="Foundation: Galactic Frontier"
+            className="h-9 w-9 rounded-lg border border-amber-500/40 object-cover shadow-md transition group-hover:scale-105"
+          />
           <div>
             <span className="font-display text-sm font-bold tracking-wide text-slate-100 sm:text-base">
               FOUNDATION
             </span>
             <span className="block text-[11px] font-medium uppercase tracking-widest text-amber-400/90">
-              Galactic Frontier Notebook
+              [GOTG] Tactical Notebook
             </span>
           </div>
         </a>

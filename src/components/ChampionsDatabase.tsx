@@ -55,6 +55,22 @@ export function ChampionsDatabase() {
           </p>
         </div>
 
+        <div className="mb-8 grid grid-cols-3 gap-2.5 sm:grid-cols-5 lg:grid-cols-9">
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
+            <div
+              key={num}
+              className="glass-panel overflow-hidden rounded-xl border border-slate-800/90 bg-slate-900/50 p-1 transition hover:border-amber-500/40"
+            >
+              <img
+                src={`/images/official/hero-${num}.png`}
+                alt={`Official Star Crew Character ${num}`}
+                className="h-24 w-full rounded-lg object-cover object-top sm:h-28"
+                loading="lazy"
+              />
+            </div>
+          ))}
+        </div>
+
         <div className="glass-panel mb-8 flex flex-col gap-4 rounded-2xl p-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
