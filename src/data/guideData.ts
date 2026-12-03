@@ -608,7 +608,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'evan-rogers',
     name: 'Evan Rogers',
-    image: '/images/official/skill-order-ui.png',
+    image: '/images/champions/champ-visor.jpg',
     tier: 'SSS',
     rarity: 'Legendary',
     energyTypes: ['Beam'],
@@ -743,7 +743,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'lucius-pullo',
     name: 'Lucius Pullo',
-    image: '/images/official/champ-collage.jpg',
+    image: '/images/champions/champ-armored.jpg',
     tier: 'A',
     rarity: 'Epic',
     energyTypes: ['Beam', 'Kinetic'],
@@ -758,7 +758,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'kama-moai',
     name: 'Kama Moai',
-    image: '/images/official/og-preview.png',
+    image: '/images/champions/champ-blue-agent.jpg',
     tier: 'A',
     rarity: 'Epic',
     energyTypes: ['Kinetic'],
@@ -788,7 +788,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'phade',
     name: 'Phade',
-    image: '/images/official/champ-klara-bridge.jpg',
+    image: '/images/champions/champ-silver.jpg',
     tier: 'B',
     rarity: 'Epic',
     energyTypes: ['Beam'],
@@ -803,7 +803,7 @@ export const CHAMPIONS: Champion[] = [
   {
     id: 'lani-verita',
     name: 'Lani Verita',
-    image: '/images/official/wallpaper-1.jpg',
+    image: '/images/champions/champ-glasses.jpg',
     tier: 'B',
     rarity: 'Epic',
     energyTypes: ['Ion', 'Kinetic'],
