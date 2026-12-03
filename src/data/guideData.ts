@@ -50,10 +50,13 @@ export interface FlagshipProfile {
 
 export interface DayEventGuide {
   day: string;
-  focus: string;
-  scoreMetrics: string;
-  actions: string[];
-  proTrick: string;
+  title: string;
+  theme: string;
+  whatToBuild: string[];
+  eventsToDo: string[];
+  spendToday: string[];
+  hoardForLater: string[];
+  mustDoChecklist: string[];
 }
 
 export interface CabinModule {
@@ -528,84 +531,200 @@ export const FLAGSHIPS: FlagshipProfile[] = [
 export const DAY_BY_DAY_EVENTS: DayEventGuide[] = [
   {
     day: 'Day 1',
-    focus: 'Project Daybreak: Base Infrastructure & Energy Core',
-    scoreMetrics: 'Mothership Construction, Energy Core & Early Campaign',
-    actions: [
-      'Bind your account, redeem active gift codes, and follow the main story/questline strictly.',
-      'Rush your Energy Core and essential life-support rooms (Food, Water, Oxygen, Crew Cabins).',
-      'Use construction-specific speed-ups on high-power structural upgrades that count toward Day 1 milestones.',
+    title: 'Foundation & Survival Infrastructure',
+    theme: 'Project Daybreak · Base Setup & Story Rush',
+    whatToBuild: [
+      'Energy Core: Rush continuously—it is the #1 progression gate for all cabins, Champion level caps, and Port claims.',
+      'Life-Support Cabins: Build & upgrade Oxygen Farm, Water Recycler, and Food Processing Room before heavy weapons.',
+      'Crew Cabins & Repair Cabin: Keep workforce ahead of construction queues and unlock fleet repair.',
+      'Research Lab: Start early Economy & Construction speed technologies.',
     ],
-    proTrick: 'Do NOT burn universal speed-ups or open blueprint/milestone chests early—hoard them for Day 2–5.',
+    eventsToDo: [
+      '8-Day Login (Day 1): Claim Day 1 login reward from the Event tab & Mail.',
+      'Project Daybreak (Day 1): Clear early campaign chapters, base-building milestones, and resource-gathering tasks.',
+      'Vault Trial / Battle Trials: Push as far as possible with your starter 3-hero squad.',
+    ],
+    spendToday: [
+      'Construction-specific speed-ups on high-power Energy Core & Cabin upgrades.',
+      'Metal & Water for mandatory main-quest building upgrades.',
+      'Redeem all 38 active Gift Codes (Settings → Account → Redeem Gift Code) for free speed-ups and resources.',
+    ],
+    hoardForLater: [
+      'Universal Speed-ups (save for Day 3 Tech / Day 4 Flagships / Day 5 Dash).',
+      'Unopened Blueprint Choice Chests, Milestone Chests, and Prismatic Cores.',
+      'Deep Space Beacons & extra Champion Recruitment Tickets (save for Day 2/Day 3).',
+    ],
+    mustDoChecklist: [
+      'Bind your account immediately (Google / Apple / FunPlus) for cross-platform safety.',
+      'Follow the main story questline strictly—do not waste resources on random side rooms.',
+      'Mine large Ice Ore (fires/crew rescue) and Metal Ore (fleet repairs) nodes on the map.',
+    ],
   },
   {
     day: 'Day 2',
-    focus: 'Military Expansion, Starry Recruitment & 3-Hero Squad',
-    scoreMetrics: 'Champion Recruitment, Fragment Conversions & Ground Power',
-    actions: [
-      'Convert saved Champion Fragments, Training Manuals, and Food to level up a single core 3-hero landing squad.',
-      'Push Starry Recruitment / Talent Recruitment milestones using saved recruitment tickets.',
-      'Clear ground modes like Kaboom Robots and the Prime Radiant gauntlet.',
+    title: 'Champions, Starry Recruitment & 3-Hero Squad',
+    theme: 'Military Expansion & Ground Combat Power',
+    whatToBuild: [
+      'Energy Core & Recruitment Hall: Upgrade to unlock higher Champion level caps and recruitment slots.',
+      'Combat Craft Dock: Begin training T3/T4 ships matching your chosen Flagship energy type (Beam, Kinetic, or Ion).',
+      'Food Processing & Crew Cabins: Ensure Food production sustains Champion leveling.',
     ],
-    proTrick:
-      'Commission Stacking Trick: Complete daily commissions ahead of time and leave them unclaimed—claim the entire backlog on Day 2 or Day 4 to surge up the Top 100 leaderboard.',
+    eventsToDo: [
+      '8-Day Login (Day 2): Claim Day 2 streak rewards.',
+      'Project Daybreak / Starry Recruitment (Day 2): Pull and level Champions for recruitment & power milestones.',
+      'Ground Modes: Clear Kaboom Robots and the Prime Radiant gauntlet with your upgraded 3-hero team.',
+      'Guild Arms Race (if active): Time Champion upgrades to match the active 24–48h Arms Race window.',
+    ],
+    spendToday: [
+      'Saved Champion Fragments, Training Manuals, and Food strictly on ONE core 3-hero squad (1 DPS + 1 Sub-DPS/Tank + 1 Healer like Klara/Aliya).',
+      'Saved Recruitment Tickets during Starry / Talent Recruitment milestone windows.',
+    ],
+    hoardForLater: [
+      'Technology Speed-ups & Deep Space Beacons (save for Day 3).',
+      'Flagship Blueprints, Computational Components & Prismatic Cores (save for Day 4).',
+      'Daily Commissions: Complete them but leave rewards UNCLAIMED until Day 2/Day 4 power-spike windows (Commission Stacking).',
+    ],
+    mustDoChecklist: [
+      'Upgrade Ground Combat skills separately from Space Combat skills on your 3 core heroes.',
+      'Do NOT spread fragments or EXP across unused B-tier champions.',
+      'Join an active Commerce Guild ([GOTG]) if you haven’t already.',
+    ],
   },
   {
     day: 'Day 3',
-    focus: 'Technology, Research Lab, Crew & Nexus Expansion',
-    scoreMetrics: 'Tech Power Rating, Deep Space Beacons & Echo Modules',
-    actions: [
-      'Invest heavily in the Research Lab (Economic & Military tech trees) using accumulated Technology Speed-ups.',
-      'Spend saved Deep Space Beacons to pull high-tier crew specialists (Holly Nico, Boca Lopa, Murphy Riley).',
-      'Upgrade Mothership Nexus structures with Echo Modules and push breakthroughs using Echoes of Deep Space.',
-      'Join an active Commerce Guild ([GOTG]) for build helps, shared resources, and cooperative events.',
+    title: 'Research Lab, Crew & Nexus Expansion',
+    theme: 'Technology Power Rating & Guild Integration',
+    whatToBuild: [
+      'Research Lab: Push Economic & Military tech trees continuously—Tech Power is a primary Day 3 scoring metric.',
+      'Mothership Nexus: Upgrade Nexus structures using Echo Modules and breakthroughs via Echoes of Deep Space.',
+      'Energy Core & Storage: Keep upgrading so resource caps don’t overflow before Day 4.',
     ],
-    proTrick:
-      'Pre-Day 4 Alert: Do NOT spend Flagship Blueprints, Prismatic Cores, or Computational Components yet—save them for Day 4 reset!',
+    eventsToDo: [
+      '8-Day Login (Day 3): Claim Day 3 streak rewards.',
+      'Project Daybreak / Top 100 (Day 3): Complete Tech Power, Crew Recruitment, and Nexus milestones.',
+      'Calamity Event (if active): Coordinate guild strike teams for 3-hour spawns (aim for 5 kills/day).',
+      'Trade Route Defense (if active): Position fleet at a choke point and use Auto-Battle for maximum DPS.',
+    ],
+    spendToday: [
+      'Accumulated Technology Speed-ups on high-value Research Lab nodes.',
+      'Saved Deep Space Beacons to recruit economy & tech crew specialists (Holly Nico, Boca Lopa, Murphy Riley).',
+      'Echo Modules & Echoes of Deep Space on Nexus upgrades.',
+    ],
+    hoardForLater: [
+      'Computational Components (do NOT confuse with Echo Modules—save components for Day 4 Flagships).',
+      'Flagship Blueprints & Prismatic Cores (save for Day 4 reset!).',
+      'Stacked Commissions & Milestone Chests meant for Flagship / Fleet Might days.',
+    ],
+    mustDoChecklist: [
+      'Donate Alliance Tech ONLY to nodes marked with a Green Thumb (R4/R5 recommended).',
+      'Push your power above 500K–750K+ to meet GOTG R1/R2 rank standards.',
+      'Tap Guild Help for all teammates and claim Guild Gifts.',
+    ],
   },
   {
     day: 'Day 4',
-    focus: 'Flagship Power, Blueprints & Fleet Might Surge',
-    scoreMetrics: 'Flagship Leveling, Component Upgrades & Prismatic Cores',
-    actions: [
-      'Cash in stacked commissions and saved resources to level up your primary Flagship (Gungnir, Gram, or Demerzel).',
-      'Spend saved Flagship Blueprints and empower components with Prismatic Cores for massive Fleet Might gains.',
-      'Harvest large-scale Ice and Metal Ore nodes on the map and keep your Energy Core upgrading continuously.',
+    title: 'Flagships, Blueprints & Fleet Might Surge',
+    theme: 'Flagship Power, Components & Prismatic Cores',
+    whatToBuild: [
+      'Primary Flagship (Gungnir / Gram / Demerzel): Level up your flagship and its core weapon/shield components.',
+      'Combat Craft (T4/T5): Train full marches matching your Flagship Energy Type for up to +20% ATK/DEF/INT synergy.',
+      'Repair Cabin & Dockyards: Ensure rapid turnaround for upcoming Port Raids.',
     ],
-    proTrick:
-      'Match your Flagship Energy Type, T4/T5 Combat Craft, and Champions before pushing Fleet Might milestones to maximize +20% synergy.',
+    eventsToDo: [
+      '8-Day Login (Day 4): Claim Day 4 streak rewards.',
+      'Project Daybreak / Top 100 (Day 4): Push Flagship Blueprint spending, Component Empowerment, and Fleet Might milestones.',
+      'Vault Trial / Battle Trials: Push higher stages using your newly empowered Flagship +5% counter advantage.',
+    ],
+    spendToday: [
+      'Saved Flagship Blueprints and Computational Components on your main Flagship.',
+      'Prismatic Cores to empower Flagship components.',
+      'Cash in stacked Commissions to hit Day 4 power-spike leaderboard tiers.',
+    ],
+    hoardForLater: [
+      'A small reserve of Universal Speed-ups & Prismatic Cores for Day 5 Dash / final 30-minute sniping.',
+      'Excess stamina / rally refills if Day 5/Day 6 has PvP or Port Raid stamina demands.',
+    ],
+    mustDoChecklist: [
+      'Verify your Flagship, Combat Craft, and assigned Champions all share the same Energy Type (Beam, Kinetic, or Ion).',
+      'Harvest large Ice & Metal Ore nodes to fund heavy Flagship & Dock repairs.',
+      'Respect GOTG PvP rules: NO PvP on Planets Level 1–3 (PvP allowed on Level 4+ only).',
+    ],
   },
   {
     day: 'Day 5',
-    focus: 'Project Daybreak All-Out Infrastructure & Dash Phase',
-    scoreMetrics: 'Compound Power Rush & Pre-PvP Optimization',
-    actions: [
-      'Final major window to optimize Mothership infrastructure, promote Champions, and clear accumulated PvE stamina.',
-      'Compound previous day tasks into Day 5 rush milestones before regional PvP breaks out on Day 6.',
-      'Finalize your Flagship weapon tree (Beam, Kinetic, or Ion) and align Commerce Guild tech.',
+    title: 'All-Out Infrastructure & Dash Phase',
+    theme: 'Compound Power Rush Before PvP Opens',
+    whatToBuild: [
+      'Mothership Modules: Finalize Energy Core, Crew Cabins, and Repair Cabin levels before regional conflicts start.',
+      'Secondary Fleet / 2nd & 3rd March Queues: Ensure escort fleets are ready for Trade Routes and Port Raids.',
+      'Military Tech: Prioritize Fleet Capacity, March Speed, and Counter Damage nodes.',
     ],
-    proTrick: 'Hold a small reserve of speed-ups and Prismatic Cores for the final 30 minutes before daily reset.',
+    eventsToDo: [
+      '8-Day Login (Day 5): Claim Day 5 streak rewards.',
+      'Project Daybreak (Day 5 Dash): Compound all remaining building, tech, and promotion points into final growth milestones.',
+      'Guild Mobilization (if active): Coordinate high-point tasks with GOTG officers to unlock pooled Lily shards.',
+    ],
+    spendToday: [
+      'Remaining Universal Speed-ups, unopened milestone chests, and promotion materials to lock in Top 100 rankings.',
+      'Clear accumulated PvE stamina across uncharted planets and ruins.',
+    ],
+    hoardForLater: [
+      'Shields / Peace Treaties and Repair Speed-ups for Day 6 PvP & Port Wars.',
+    ],
+    mustDoChecklist: [
+      'Double-check your defensive fleet formation and Flagship counter setup before Day 6 reset.',
+      'Coordinate with GOTG leadership (IceFiend / Vulxry) on target Star Ports for Day 6.',
+    ],
   },
   {
     day: 'Day 6',
-    focus: 'Server-Wide Showdown, Initial PvP & Port Occupations',
-    scoreMetrics: 'PvP Skirmishes, Star Port Control & Guild Mobilization',
-    actions: [
-      'Major server-wide and Guild-vs-Guild (GvG) conflicts unlock across Star Ports and Border Regions.',
-      'Coordinate with GOTG Chairmen and Executive Managers for timed Port Raid assault windows.',
-      'Verify your defensive fleet energy counter setup before logging off.',
+    title: 'Server Showdown, Port Raids & Guild Wars',
+    theme: 'Territorial Control & Alliance PvP',
+    whatToBuild: [
+      'Defense & Repair Bays: Keep Repair Cabin and shields stocked for active fleet skirmishes.',
+      'Rally Capacity (Energy Core / Command): Maximize rally size for Star Port and Planet Port sieges.',
     ],
-    proTrick: 'Always scout enemy flagship energy types before engaging (+5% counter damage: Beam > Kinetic > Ion).',
+    eventsToDo: [
+      '8-Day Login (Day 6): Claim Day 6 streak rewards.',
+      'Port Raid / Port Occupation: Join GOTG’s 1-hour assault window—use ALL attacks on the Port Commander!',
+      'Shadowfront (if scheduled): 20-player guild control event—capture Lesser Vaults & rotate defenses.',
+    ],
+    spendToday: [
+      'Repair speed-ups and fleet buffs during scheduled 1-hour Port Raid windows.',
+      'Stamina/attacks strictly on Port Commander and coordinated guild rallies.',
+    ],
+    hoardForLater: [
+      'Save next week’s recruitment tickets and construction speed-ups for the next Arms Race / Top 100 cycle.',
+    ],
+    mustDoChecklist: [
+      'Follow [Executive Manager] Vulxry’s Port Raid order: ALL attacks on Port Commander.',
+      'Sync final-hit fleet arrivals in Guild Chat—never attack solo ahead of the rally timer.',
+      'Strictly obey Planet Level 1–3 No-PvP rule; PvP is Level 4+ only.',
+    ],
   },
   {
-    day: 'Day 7',
-    focus: 'Settlement, Rankings & Dominion Warzone Prep',
-    scoreMetrics: 'Opening-Week Leaderboard Payouts & Weekly Resets',
-    actions: [
-      'Lock in opening-week leaderboard standings and claim ranking reward chests.',
-      'Claim your 8-Day Login streak milestones (building toward the Demerzel Ion Flagship unlock).',
-      'Organize guild squads for recurring multi-server events like Shadowfront and Dominion Warzone.',
+    day: 'Day 7+',
+    title: 'Weekly Settlement, 8-Day Login & Endgame Prep',
+    theme: 'Rankings Payout & Seasonal Transitions',
+    whatToBuild: [
+      'Long-Term Endgame: Work toward Level 35 Mothership buildings and unlocking the 4th Battle Queue (Epoch of Fusion).',
+      'Season 2 Prep: Build up Magnetic Resistance (~6,000 target) on endgame vessels.',
     ],
-    proTrick: 'Never break your 8-Day Login streak—even a quick 1-minute login secures cumulative flagship tokens.',
+    eventsToDo: [
+      '8-Day Login (Day 7–8): Claim final streak milestones (culminating in Demerzel Ion Flagship unlock!).',
+      'Weekly Leaderboard Settlement: Collect opening-week ranking chests and Stellar Shop rewards.',
+      'Dominion Warzone & Seasonal Arcs: Prepare for multi-server wars and Astral Alignment / Reignite the Stars.',
+    ],
+    spendToday: [
+      'Event-specific currencies (e.g., Stellar Shop tokens) before seasonal shops expire.',
+    ],
+    hoardForLater: [
+      'Begin hoarding chests, commissions, and speed-ups for the next recurring Arms Race / Top 100 Galactic Traders rotation.',
+    ],
+    mustDoChecklist: [
+      'Claim all 8-Day Login rewards so you don’t miss the Demerzel Flagship unlock.',
+      'Review GOTG Rank Tiers (R1 <750K, R2 750K–1.5M, R3 1.5M+) and keep pushing power.',
+    ],
   },
 ];
 

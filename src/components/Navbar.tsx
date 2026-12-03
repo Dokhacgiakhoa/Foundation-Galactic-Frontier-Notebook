@@ -7,7 +7,7 @@ const NAV_ITEMS = [
   { label: 'Roadmap', to: '/roadmap' },
   { label: 'Fleets & Flagships', to: '/fleets' },
   { label: 'Champions', to: '/champions' },
-  { label: 'Events (Day 1–4+)', to: '/events' },
+  { label: 'Events (Day 1–7)', to: '/events' },
   { label: 'Mothership', to: '/mothership' },
 ];
 
