@@ -13,9 +13,9 @@ const TIER_STYLES: Record<TierRank, string> = {
 };
 
 const ENERGY_BADGE: Record<EnergyType, string> = {
-  Beam: 'border-purple-500/40 bg-purple-500/15 text-purple-300',
+  Beam: 'border-cyan-500/40 bg-cyan-500/15 text-cyan-300',
   Kinetic: 'border-amber-500/40 bg-amber-500/15 text-amber-300',
-  Ion: 'border-cyan-500/40 bg-cyan-500/15 text-cyan-300',
+  Ion: 'border-purple-500/40 bg-purple-500/15 text-purple-300',
 };
 
 export function ChampionsDatabase() {
@@ -49,8 +49,8 @@ export function ChampionsDatabase() {
             Champions Database &amp; Meta Tier List
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-white sm:text-base">
-            Filter Champions by Tier or Energy Type (<strong className="text-purple-400">Beam</strong>,{' '}
-            <strong className="text-amber-400">Kinetic</strong>, <strong className="text-cyan-400">Ion</strong>). Every
+            Filter Champions by Tier or Energy Type (<strong className="text-cyan-400">Beam</strong>,{' '}
+            <strong className="text-amber-400">Kinetic</strong>, <strong className="text-purple-400">Ion</strong>). Every
             Champion has dual utility across <strong>Space Fleet Combat</strong> and{' '}
             <strong className="text-emerald-400">3-Hero</strong> Ground Landing Missions.
           </p>
@@ -164,11 +164,11 @@ export function ChampionsDatabase() {
                 className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                   energyFilter === energy
                     ? energy === 'Beam'
-                      ? 'bg-purple-500 text-white'
+                      ? 'bg-cyan-400 text-zinc-950'
                       : energy === 'Kinetic'
                         ? 'bg-amber-400 text-zinc-950'
                         : energy === 'Ion'
-                          ? 'bg-cyan-400 text-zinc-950'
+                          ? 'bg-purple-500 text-white'
                           : 'bg-white text-zinc-950'
                     : 'border border-zinc-700 bg-zinc-900 text-white hover:border-zinc-500'
                 }`}

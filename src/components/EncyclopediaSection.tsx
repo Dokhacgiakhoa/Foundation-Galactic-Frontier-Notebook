@@ -44,8 +44,8 @@ export function EncyclopediaSection() {
               Complete reference manual for <strong>F2P &amp; P2W</strong> shop priorities, Energy Core{' '}
               <strong className="text-emerald-400">Lv 1–35</strong>, Research Lab trees,{' '}
               <strong className="text-emerald-400">T1–T5</strong> Combat Craft, 3 Energy Factions (
-              <strong className="text-purple-400">Beam</strong> / <strong className="text-amber-400">Kinetic</strong> /{' '}
-              <strong className="text-cyan-400">Ion</strong>), Resources, Black Market, Trade &amp; Pity.
+              <strong className="text-cyan-400">Beam</strong> / <strong className="text-amber-400">Kinetic</strong> /{' '}
+              <strong className="text-purple-400">Ion</strong>), Resources, Black Market, Trade &amp; Pity.
             </p>
           </div>
 
@@ -208,9 +208,9 @@ export function EncyclopediaSection() {
                     <tr className="border-b border-zinc-800 text-zinc-300">
                       <th className="py-3 pr-4 font-mono">Tier</th>
                       <th className="py-3 pr-4">Role</th>
-                      <th className="py-3 pr-4 text-purple-400">Beam (Purple)</th>
+                      <th className="py-3 pr-4 text-cyan-400">Beam (Blue)</th>
                       <th className="py-3 pr-4 text-amber-400">Kinetic (Yellow)</th>
-                      <th className="py-3 text-cyan-400">Ion (Cyan)</th>
+                      <th className="py-3 text-purple-400">Ion (Purple)</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-zinc-800/80">
@@ -218,9 +218,9 @@ export function EncyclopediaSection() {
                       <tr key={row.tier}>
                         <td className="py-3 pr-4 font-mono font-bold text-emerald-400">{row.tier}</td>
                         <td className="py-3 pr-4 text-white">{row.role}</td>
-                        <td className="py-3 pr-4 font-semibold text-purple-300">{row.beam}</td>
+                        <td className="py-3 pr-4 font-semibold text-cyan-300">{row.beam}</td>
                         <td className="py-3 pr-4 font-semibold text-amber-300">{row.kinetic}</td>
-                        <td className="py-3 font-semibold text-cyan-300">{row.ion}</td>
+                        <td className="py-3 font-semibold text-purple-300">{row.ion}</td>
                       </tr>
                     ))}
                   </tbody>

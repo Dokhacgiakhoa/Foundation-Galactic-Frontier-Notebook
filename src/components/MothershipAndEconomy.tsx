@@ -284,8 +284,8 @@ export function MothershipAndEconomy() {
                 </li>
                 <li>
                   <strong>Escort Synergy:</strong> Match your trade escort fleet&apos;s energy type (
-                  <strong className="text-purple-400">Beam</strong> / <strong className="text-amber-400">Kinetic</strong>{' '}
-                  / <strong className="text-cyan-400">Ion</strong>) to counter sector pirates.
+                  <strong className="text-cyan-400">Beam</strong> / <strong className="text-amber-400">Kinetic</strong>{' '}
+                  / <strong className="text-purple-400">Ion</strong>) to counter sector pirates.
                 </li>
               </ul>
             </div>

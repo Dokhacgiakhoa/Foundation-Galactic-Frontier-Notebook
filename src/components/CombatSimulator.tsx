@@ -21,9 +21,9 @@ export function CombatSimulator() {
           </h1>
           <p className="mt-2 max-w-3xl text-sm text-white sm:text-base">
             Combat revolves around 3 energy factions:{' '}
-            <strong className="text-purple-400">Beam (Purple)</strong> &gt;{' '}
+            <strong className="text-cyan-400">Beam (Blue)</strong> &gt;{' '}
             <strong className="text-amber-400">Kinetic (Yellow)</strong> &gt;{' '}
-            <strong className="text-cyan-400">Ion (Cyan)</strong>. Countering your opponent grants a flat{' '}
+            <strong className="text-purple-400">Ion (Purple)</strong>. Countering your opponent grants a flat{' '}
             <strong className="text-emerald-400">+5% damage bonus</strong>, while matching 3 Champions unlocks{' '}
             <strong className="text-emerald-400">+20% ATK, DEF &amp; INT</strong>.
           </p>
@@ -59,10 +59,10 @@ export function CombatSimulator() {
 
             <div className="glass-panel mt-2 rounded-2xl p-4 text-xs leading-relaxed text-white">
               <strong className="text-emerald-400">Cycle Summary:</strong>{' '}
-              <strong className="text-purple-400">Beam</strong> &gt;{' '}
+              <strong className="text-cyan-400">Beam</strong> &gt;{' '}
               <strong className="text-amber-400">Kinetic</strong> &gt;{' '}
-              <strong className="text-cyan-400">Ion</strong> &gt;{' '}
-              <strong className="text-purple-400">Beam</strong>. Pick <strong>one</strong> flagship style and match all
+              <strong className="text-purple-400">Ion</strong> &gt;{' '}
+              <strong className="text-cyan-400">Beam</strong>. Pick <strong>one</strong> flagship style and match all
               3 Champions &amp; Combat Craft to it.
             </div>
           </div>
@@ -240,9 +240,9 @@ export function CombatSimulator() {
                 <tr className="border-b border-zinc-800 text-zinc-300">
                   <th className="py-3 pr-4 font-mono">Tier</th>
                   <th className="py-3 pr-4">Role &amp; Usage</th>
-                  <th className="py-3 pr-4 text-purple-400">Beam (Purple)</th>
+                  <th className="py-3 pr-4 text-cyan-400">Beam (Blue)</th>
                   <th className="py-3 pr-4 text-amber-400">Kinetic (Yellow)</th>
-                  <th className="py-3 text-cyan-400">Ion (Cyan)</th>
+                  <th className="py-3 text-purple-400">Ion (Purple)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-zinc-800/80">
@@ -250,9 +250,9 @@ export function CombatSimulator() {
                   <tr key={row.tier}>
                     <td className="py-3 pr-4 font-mono font-bold text-emerald-400">{row.tier}</td>
                     <td className="py-3 pr-4 text-white">{row.role}</td>
-                    <td className="py-3 pr-4 font-semibold text-purple-300">{row.beam}</td>
+                    <td className="py-3 pr-4 font-semibold text-cyan-300">{row.beam}</td>
                     <td className="py-3 pr-4 font-semibold text-amber-300">{row.kinetic}</td>
-                    <td className="py-3 font-semibold text-cyan-300">{row.ion}</td>
+                    <td className="py-3 font-semibold text-purple-300">{row.ion}</td>
                   </tr>
                 ))}
               </tbody>
@@ -280,8 +280,8 @@ export function CombatSimulator() {
               </li>
               <li>
                 <strong>3. Frontline vs. Rearline Placement:</strong> Put high-DEF/tank champions in the{' '}
-                <strong>front slots</strong> to absorb hits; protect <strong className="text-purple-400">Beam</strong>{' '}
-                dealers or <strong className="text-cyan-400">Ion</strong> disruptors in the <strong>rear slots</strong>.
+                <strong>front slots</strong> to absorb hits; protect <strong className="text-cyan-400">Beam</strong>{' '}
+                dealers or <strong className="text-purple-400">Ion</strong> disruptors in the <strong>rear slots</strong>.
               </li>
               <li>
                 <strong>4. Keep Hangars Leveled:</strong> Always upgrade Combat Craft Hangars (
@@ -298,9 +298,9 @@ export function CombatSimulator() {
             <ul className="mt-4 space-y-3 text-sm leading-relaxed text-white">
               <li>
                 <strong>1. Core Component Sets Your Identity:</strong> Locks your damage style (
-                <strong className="text-purple-400">Beam</strong>,{' '}
+                <strong className="text-cyan-400">Beam</strong>,{' '}
                 <strong className="text-amber-400">Kinetic</strong>, or{' '}
-                <strong className="text-cyan-400">Ion</strong>). Match all weapon/shield components to that style.
+                <strong className="text-purple-400">Ion</strong>). Match all weapon/shield components to that style.
               </li>
               <li>
                 <strong>2. Push Evenly to Tier Thresholds:</strong> Upgrade primary Flagship components evenly toward{' '}
